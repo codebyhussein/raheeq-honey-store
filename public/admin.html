@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>لوحة تحكم رحيق الدار</title>
+<style>
+  :root { --olive:#46583B; --olive-d:#34432c; --gold:#C89532; --cream:#F6F0E5; --bg:#f3f1ea; --card:#fff; --line:#e6e1d3; --mut:#6b6f64; --ink:#27301f; --r:14px;
+    --new:#e0a21a; --confirmed:#4f9a37; --delivered:#3a74c0; --cancelled:#c24b4b; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; }
+  body { font-family:"Cairo",system-ui,sans-serif; background:var(--bg); color:var(--ink); font-size:15px; }
+  button,input,select { font:inherit; }
+  button { cursor:pointer; border:0; border-radius:10px; padding:9px 14px; min-height:42px; background:var(--olive); color:#fff; }
+  button.ghost { background:#fff; color:var(--olive); border:1.5px solid var(--line); }
+  button.ghost:hover { border-color:var(--olive); }
+  button.danger { background:#fff; color:var(--cancelled); border:1.5px solid #e8c3c3; }
+  button:disabled { opacity:.5; cursor:default; }
+  input[type=search],input[type=password],input[type=text],input[type=number],input[type=date],select { width:100%; min-height:42px; padding:9px 12px; border:1.5px solid var(--line); border-radius:10px; background:#fff; }
+  .mut { color:var(--mut); font-size:13px; }
+  /* login */
+  #login { max-width:380px; margin:12vh auto; background:#fff; padding:22px; border-radius:var(--r); box-shadow:0 2px 14px rgba(0,0,0,.08); }
+  #login h1 { margin:0 0 12px; font-size:20px; color:var(--olive); }
+  .warn { color:#a33; font-size:14px; }
+  /* shell */
+  #app { display:none; min-height:100vh; }
+  #app.on { display:grid; grid-template-columns:230px 1fr; }
+  aside { background:var(--olive-d); color:#e9eddf; padding:16px 12px; position:sticky; top:0; height:100vh; display:flex; flex-direction:column; gap:4px; }
+  aside .brand { font-weight:800; font-size:18px; padding:6px 10px 14px; color:#fff; }
+  aside .brand small { display:block; font-weight:400; font-size:12px; opacity:.7; }
+  aside a { display:flex; align-items:center; gap:10px; padding:11px 12px; border-radius:10px; color:#dfe6d2; text-decoration:none; }
+  aside a:hover { background:rgba(255,255,255,.08); }
+  aside a.on { background:var(--gold); color:#2b2208; font-weight:700; }
+  aside .badge { margin-inline-start:auto; background:#e0a21a; color:#2b2208; border-radius:99px; font-size:12px; padding:0 8px; font-weight:700; }
+  aside .sp { flex:1; }
+  .topbar { display:none; }
+  main { padding:20px; min-width:0; max-width:1200px; width:100%; }
+  h2.page { margin:0 0 14px; font-size:22px; }
+  .head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .head h2 { margin:0; font-size:22px; }
+  .card { background:var(--card); border-radius:var(--r); padding:16px; box-shadow:0 1px 4px rgba(0,0,0,.06); }
+  .card h3 { margin:0 0 12px; font-size:16px; }
+  .grid { display:grid; gap:14px; }
+  .kpis { grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); margin-bottom:14px; }
+  .kpi .l { color:var(--mut); font-size:13px; }
+  .kpi .v { font-size:28px; font-weight:800; color:var(--olive); line-height:1.3; }
+  .kpi .s { font-size:13px; color:var(--mut); }
+  .kpi.hot .v { color:#b87800; }
+  .two { grid-template-columns:2fr 1fr; margin-bottom:14px; }
+  .even { grid-template-columns:1fr 1fr; margin-bottom:14px; }
+  .seg { display:inline-flex; background:#efeadc; border-radius:10px; padding:3px; gap:2px; }
+  .seg button { background:none; color:var(--ink); min-height:34px; padding:4px 12px; border-radius:8px; }
+  .seg button[aria-pressed=true] { background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.12); font-weight:700; }
+  svg.chart { width:100%; height:auto; display:block; direction:ltr; }
+  .bar { display:grid; grid-template-columns:110px 1fr 70px; gap:8px; align-items:center; margin:8px 0; font-size:14px; }
+  .bar .t { height:10px; background:#eee8d8; border-radius:99px; overflow:hidden; }
+  .bar .t i { display:block; height:100%; background:var(--gold); border-radius:99px; }
+  .stack { display:flex; height:14px; border-radius:99px; overflow:hidden; background:#eee; margin:6px 0 10px; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13px; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-inline-end:5px; }
+  .tag { display:inline-block; padding:2px 11px; border-radius:99px; font-size:12.5px; font-weight:700; background:#eee; white-space:nowrap; }
+  .tag.new { background:#ffe7a8; color:#7a5200; } .tag.confirmed { background:#cfe9c4; color:#245a14; } .tag.delivered { background:#cfe0f6; color:#1d4a85; } .tag.cancelled { background:#f6d0d0; color:#8a1f1f; } .tag.test { background:#eee; color:#777; }
+  /* tabs / toolbar */
+  .tabs { display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:10px; }
+  .tabs button { white-space:nowrap; background:#fff; color:var(--olive); border:1.5px solid var(--line); }
+  .tabs button[aria-pressed=true] { background:var(--olive); color:#fff; border-color:var(--olive); }
+  .bar2 { display:grid; grid-template-columns:2fr 1fr 1fr; gap:8px; margin-bottom:10px; }
+  /* table */
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:start; font-size:13px; color:var(--mut); font-weight:600; padding:10px 8px; border-bottom:1.5px solid var(--line); white-space:nowrap; }
+  td { padding:11px 8px; border-bottom:1px solid #f0ece0; vertical-align:middle; }
+  tbody tr { cursor:pointer; }
+  tbody tr:hover { background:#faf8f1; }
+  td.n { font-weight:700; }
+  .items { max-width:280px; font-size:13.5px; color:#444; }
+  .tbl { overflow-x:auto; }
+  .empty { padding:30px; text-align:center; color:var(--mut); }
+  /* drawer */
+  #veil { position:fixed; inset:0; background:rgba(0,0,0,.35); display:none; z-index:20; }
+  #drawer { position:fixed; top:0; bottom:0; inset-inline-start:0; width:min(480px,100%); background:#fff; z-index:21; transform:translateX(102%); transition:transform .25s; overflow-y:auto; padding:18px; box-shadow:-4px 0 24px rgba(0,0,0,.2); }
+  #drawer.on { transform:none; } #veil.on { display:block; }
+  #drawer h3 { margin:0; font-size:19px; }
+  .sec { border-top:1px solid var(--line); margin-top:14px; padding-top:12px; }
+  .kv { display:grid; grid-template-columns:90px 1fr; gap:4px 10px; font-size:14.5px; }
+  .kv span:nth-child(odd) { color:var(--mut); }
+  .acts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  a.wa { display:flex; align-items:center; justify-content:center; min-height:44px; border-radius:10px; background:#1a9f4a; color:#fff; text-decoration:none; font-weight:700; grid-column:1/-1; }
+  .steps { display:flex; gap:6px; margin:12px 0; }
+  .steps i { flex:1; height:6px; border-radius:99px; background:#e5e0d0; }
+  .steps i.on { background:var(--confirmed); }
+  .steps.x i.on { background:var(--cancelled); }
+  #toast { position:fixed; bottom:18px; inset-inline-start:50%; transform:translateX(50%); background:#222; color:#fff; padding:10px 18px; border-radius:99px; z-index:40; display:none; }
+  .set { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid #f0ece0; }
+  .set:last-child { border:0; }
+  .set .w { width:180px; }
+  @media(max-width:900px){
+    #app.on { display:block; }
+    aside { position:fixed; inset-block:0; inset-inline-start:0; width:250px; z-index:30; transform:translateX(105%); transition:transform .25s; }
+    aside.on { transform:none; }
+    .topbar { display:flex; align-items:center; gap:10px; background:var(--olive); color:#fff; padding:10px 12px; position:sticky; top:0; z-index:10; }
+    .topbar button { background:rgba(255,255,255,.15); min-height:40px; font-size:18px; }
+    .topbar b { font-size:17px; }
+    main { padding:14px; }
+    .kpis { grid-template-columns:repeat(2,1fr); }
+    .two,.even { grid-template-columns:1fr; }
+    .bar2 { grid-template-columns:1fr; }
+    .kpi .v { font-size:24px; }
+    .card.tbl { background:none; box-shadow:none; padding:0; }
+    table.resp thead { display:none; }
+    table.resp, table.resp tbody, table.resp tr, table.resp td { display:block; width:100%; }
+    table.resp tr { border:1px solid var(--line); border-radius:12px; margin-bottom:10px; padding:8px 10px; background:#fff; }
+    table.resp td { border:0; padding:4px 0; display:flex; justify-content:space-between; gap:10px; text-align:end; }
+    table.resp td::before { content:attr(data-l); color:var(--mut); font-size:13px; text-align:start; }
+    .items { max-width:none; }
+  }
+  .cost-in { width:110px !important; min-height:38px !important; text-align:center; }
+  .pos { color:#2f7a2a; } .neg { color:#b03a3a; }
+  .xp { display:grid; grid-template-columns:2fr 1fr 1.4fr auto; gap:8px; margin-top:10px; }
+  @media (max-width:760px) { .xp { grid-template-columns:1fr 1fr; } .cost-in { width:100% !important; } }
+</style>
+</head>
+<body>
+<div id="login">
+  <h1>لوحة تحكم رحيق الدار</h1>
+  <label for="pw" class="mut">كلمة سر الإدارة</label>
+  <input id="pw" type="password" autocomplete="current-password">
+  <div style="margin-top:12px"><button id="go">دخول</button></div>
+  <p class="warn" id="loginErr" hidden></p>
+</div>
+<div id="app">
+  <aside id="side">
+    <div class="brand">رحيق الدار<small>لوحة التحكم</small></div>
+    <a href="#/" data-r="home">📊 <span>الرئيسية</span></a>
+    <a href="#/orders" data-r="orders">🧾 <span>الطلبات</span> <span class="badge" id="nb" hidden></span></a>
+    <a href="#/customers" data-r="customers">👥 <span>العملاء</span></a>
+    <a href="#/products" data-r="products">🍯 <span>المنتجات</span></a>
+    <a href="#/expenses" data-r="expenses">💸 <span>المصاريف</span></a>
+    <a href="#/settings" data-r="settings">⚙️ <span>الإعدادات</span></a>
+    <div class="sp"></div>
+    <button class="ghost" id="logout">خروج</button>
+  </aside>
+  <div>
+    <div class="topbar"><button id="menu" aria-label="القائمة">☰</button><b id="ttl">لوحة التحكم</b></div>
+    <main id="view"></main>
+  </div>
+</div>
+<div id="veil"></div>
+<div id="drawer" aria-live="polite"></div>
+<div id="toast"></div>
+<script src="/admin.js"></script>
+</body>
+</html>

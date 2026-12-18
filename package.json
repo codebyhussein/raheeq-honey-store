@@ -1,0 +1,9 @@
+{
+  "name": "raheeq-landing",
+  "version": "4.0.0",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/*.test.js", "dev:cf": "wrangler dev", "deploy:cf": "wrangler deploy" },
+  "dependencies": { "@neondatabase/serverless": "^1.0.0", "pg": "^8.13.0" },
+  "devDependencies": { "@electric-sql/pglite": "^0.2.0", "wrangler": "^4.0.0" }
+}

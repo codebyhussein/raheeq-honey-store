@@ -1,0 +1,162 @@
+/* Scoped RAHEEQ fact bubble. The store already defines the brand fonts. */
+.raheeq-bee {
+  --rb-dark: var(--olive-deep, #1b2416);
+  --rb-olive: var(--olive, #3e5136);
+  --rb-gold: var(--amber, #c8871c);
+  --rb-light: var(--amber-lt, #ecc06a);
+  position: fixed;
+  z-index: var(--raheeq-bee-z, 49);
+  inset: auto;
+  left: var(--rb-x, 50%);
+  top: var(--rb-y, 50%);
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: clamp(7px, 1.6vw, 18px);
+  width: min(465px, calc(100% - 38px));
+  pointer-events: none;
+  direction: rtl;
+  font: 400 16px/1.55 var(--font-body, "IBM Plex Sans Arabic", system-ui, sans-serif);
+  color: var(--rb-dark);
+  isolation: isolate;
+}
+.raheeq-bee, .raheeq-bee * { box-sizing: border-box; }
+.raheeq-bee[hidden] { display: none !important; }
+.raheeq-bee[data-phase="measure"] { visibility: hidden; }
+.raheeq-bee__badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 111px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #c59447;
+  background: radial-gradient(circle at 34% 23%, #536644, var(--rb-olive) 54%, var(--rb-dark));
+  box-shadow: inset 0 0 0 5px #27371f, 0 9px 19px -9px #1b2416bb;
+}
+.raheeq-bee__image {
+  display: block;
+  inline-size: 68%;
+  block-size: auto;
+  object-fit: contain;
+}
+.raheeq-bee__card {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 13px 16px 13px 50px;
+  border: 1px solid #d7b37b;
+  border-radius: 19px;
+  background: linear-gradient(116deg, #fbf4e6, #fffdf8 61%);
+  box-shadow: 0 14px 28px -15px #2c251dcc, 0 3px 9px #53402322;
+  text-align: right;
+}
+.raheeq-bee__card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(50% - 5px);
+  inset-inline-start: -6px;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  border-top: 1px solid #d7b37b;
+  border-right: 1px solid #d7b37b;
+  background: #fffdf8;
+}
+.raheeq-bee__card p { margin: 0; }
+.raheeq-bee__card .raheeq-bee__title {
+  font: 700 clamp(19px, 2vw, 23px)/1.25 var(--font-display, "El Messiri", "IBM Plex Sans Arabic", system-ui, sans-serif);
+}
+.raheeq-bee__card .raheeq-bee__content {
+  margin-block-start: 3px;
+  color: #352a19;
+  font-size: .97em;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.raheeq-bee__card .raheeq-bee__label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-block-start: 7px;
+  color: #465936;
+  font-size: .75em;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.raheeq-bee__label::before {
+  content: "";
+  inline-size: 7px;
+  block-size: 7px;
+  flex: none;
+  background: var(--rb-gold);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.raheeq-bee__close {
+  appearance: none;
+  position: absolute;
+  inset-block-start: 1px;
+  inset-inline-end: 1px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--rb-dark);
+  cursor: pointer;
+  pointer-events: none;
+}
+.raheeq-bee[data-phase="show"] .raheeq-bee__close { pointer-events: auto; }
+.raheeq-bee__close:focus-visible { outline: 2px solid var(--rb-olive); outline-offset: -3px; }
+.raheeq-bee__cross {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid #d9c39e;
+  border-radius: 50%;
+  background: #f6ead5;
+  font: 400 21px/1 system-ui, sans-serif;
+  pointer-events: none;
+}
+.raheeq-bee__close:hover .raheeq-bee__cross { background: #efdcbc; }
+.raheeq-bee[data-phase="show"] .raheeq-bee__badge { animation: rb-arrive .63s cubic-bezier(.22,.8,.22,1) both; }
+.raheeq-bee[data-phase="show"] .raheeq-bee__card { animation: rb-card-in .3s .18s ease-out both; }
+.raheeq-bee[data-phase="exit"] .raheeq-bee__badge { animation: rb-depart .42s ease-in both; }
+.raheeq-bee[data-phase="exit"] .raheeq-bee__card { animation: rb-card-out .23s ease-in both; }
+@keyframes rb-arrive {
+  0% { opacity: 0; transform: translate(12px, 15px) scale(.83) rotate(12deg); }
+  56% { opacity: 1; transform: translate(-2px, -5px) scale(1.03) rotate(-3deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes rb-depart {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translate(14px, -14px) scale(.85) rotate(11deg); }
+}
+@keyframes rb-card-in { from { opacity: 0; transform: translateX(6px); } to { opacity: 1; transform: none; } }
+@keyframes rb-card-out { from { opacity: 1; } to { opacity: 0; } }
+.raheeq-bee__sr {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  pointer-events: none;
+}
+@media (max-width: 520px) {
+  .raheeq-bee { font-size: 16px; }
+  .raheeq-bee__badge { inline-size: clamp(49px, 17vw, 72px); box-shadow: inset 0 0 0 3px #27371f, 0 7px 13px -8px #1b2416bb; }
+  .raheeq-bee__card { padding: 10px 11px 10px 43px; border-radius: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .raheeq-bee[data-phase] .raheeq-bee__badge,
+  .raheeq-bee[data-phase] .raheeq-bee__card { animation: none; }
+}

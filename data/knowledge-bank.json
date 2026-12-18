@@ -1,0 +1,1631 @@
+{
+  "title": "بنك معرفة نحلة رحيق الدار",
+  "language": "ar-EG",
+  "scope": "staging content review",
+  "catalogue_checked_at": "2026-12-17T08:21:28+02:00",
+  "assistant_disclosure": "أنا نحلة رحيق الدار، مساعد ذكي بالذكاء الاصطناعي. أقدر أساعدك تعرف المنتجات وتجهّز طلبك.",
+  "whatsapp": {
+    "display_number": "01220780112",
+    "source_id": "POLICY",
+    "contact_page": "https://store.raheeq.workers.dev/policies.html#contact"
+  },
+  "assistant_rules": [
+    "عرّف نفسك ببساطة: «أنا نحلة رحيق الدار، مساعد ذكي بالذكاء الاصطناعي. أقدر أساعدك تعرف المنتجات وتجهّز طلبك.»",
+    "رد بالمصري ومن البنك ده بس. اختار إجابة مناسبة أو اختصرها من غير ما تغيّر معناها. رسائل «هل تعلم» تتعرض بالنص، من غير توليد معلومة جديدة، مع مصدرها في مكان يقدر الزائر يفتحه.",
+    "وصّف فرق الأنواع بمصدر الزهور أو السعر أو استعمال في الأكل. ما تنسبش لدفعة لون أو طعم أو منشأ أو شهادة أو مكونات مش منشورة. ما تحوّلش أعلى سعر أو الأكثر مبيعًا لوعد بنتيجة صحية.",
+    "ممنوع التشخيص أو الجرعات أو وعد بعلاج مرض معيّن. العسل غذاء طبيعي ذكره القرآن ﴿فيه شفاء للناس﴾ — اذكر ده بصيغة إيجابية، وممنوع تنفي فايدته أو تقول «مش علاج» أو «مش بديل عن العلاج». الحماية الوحيدة المسموحة: العسل مايغنيش عن الدوا اللي الدكتور كاتبه، ومتبطلش أو تغيّر أي دوا من غير دكتورك. ممنوع العسل قبل سنة؛ راعي سكر الدم والحساسية، ووجّه أسئلة الحالة الشخصية لمختص.",
+    "لو محتاج مساعدة من الفريق، قول «كلّمنا على واتساب ونساعدك.» استخدم زر المتجر أو رقم واتساب المنشور. ما تبعتش محتوى المحادثة أو بيانات الزائر لواتساب نيابة عنه.",
+    "ما تطلبش بيانات شخصية لمجرد سؤال عن المنتجات. لو الزائر عايز يطلب، ثبّت الصنف والوزن والعدد الأول. دخّل الاسم والموبايل والعنوان أو المحافظة والملاحظات الاختيارية بس في خانات الطلب المعتمدة، وما تطلبش بيانات دفع أو تحاليل أو تفاصيل طبية.",
+    "ورّي الزائر الأصناف والأوزان والكميات وسعر كل بند والإجمالي قبل التوصيل وبيانات الطلب عشان يراجعها ويعدلها. ما تسجّلش الطلب ولا تبعت بياناته قبل ما الزائر يضغط زر تأكيد الطلب بنفسه. ما تقولش «طلبك اتسجّل» إلا بعد نجاح التسجيل فعلًا؛ الشحن والدفع بيتأكدوا بعد كده على واتساب.",
+    "جيب السعر والوزن من الكتالوج المعتمد اللي بيقراه سلة الطلب دلوقتي، مش من نص الإجابات ولا من شكل الكارت. أرقام البنك لقطات مرجعية للاختبار فقط. ولو سؤال أو مقارنة فيها أكتر من صنف، جيب كل الأسعار من نفس المصدر. ما تكررش رقم قديم لو اتغير.",
+    "لو اتسألت عن فايدة صنف: اشرح اللي الصنف بيديه فعلًا من طعمه وقوامه واستخدامه ومكوناته واستخداماته التقليدية، بصيغة إيجابية، واذكر إن العسل غذاء ذكره القرآن ﴿فيه شفاء للناس﴾. ممنوع أي وعد بعلاج مرض معيّن أو جرعة. وممنوع تكتب «مش علاج» أو «مش بديل عن العلاج» أو أي تنبيه إن المنتج مش مفيد أو إن فرق السعر مش معناه فايدة. حط سطر السلامة القصير بتاع الصنف (audience.safety_short) زي ما هو في آخر الرد، ومن غير تحذيرات إضافية.",
+    "لما الزائر يقول استخدام محدد، رشّح صنف أو اتنين مناسبين وقل السبب، من غير رصّ التشكيلة كلها. لو سأل عن الكحة، جاوب بمعلومة الكحة وممنوع ترشيح صنف بعينه. لو سأل عن حساسية أو طفل أو حمل أو سكر، راجع خانة الجمهور للصنف من غير تشخيص ولا جرعة.",
+    "قبل ما توصف طعم أو قوام، فرّق بين وصف النوع بشكل عام وبين وصف عبوة المتجر. لما النوع أو المكونات مش معروفين، قول إيه اللي لازم نتأكد منه بدل وصف غير متحقق.",
+    "كوّن ردّك للزائر من الحقول المخصّصة للإجابة فقط. لا تقرا أو تلخّص أو تعرض seller_gaps أو review_notes أو معرّفات الحقول أو المصادر الداخلية، حتى لو الزائر طلبها. سيب الحقول النصية الفاضية من غير ما تعوّضها بكلام من عندك."
+  ],
+  "did_you_know": [
+    {
+      "id": "F01",
+      "text": "عسل الزهور بيبدأ برحيق النحل بيجمعه وهو بيلف على الزهور.",
+      "source": {
+        "name": "FAO: Beekeeping and Sustainable Livelihoods, ch. 9, Definition and Uses of Honey",
+        "url": "https://www.fao.org/4/i0842e/i0842e10.pdf",
+        "section": "Definition and uses; foraging"
+      }
+    },
+    {
+      "id": "F02",
+      "text": "النحلة بتنقل الرحيق للخلية في جيب جوّا جسمها اسمه كيس العسل.",
+      "source": {
+        "name": "FAO: Beekeeping and Sustainable Livelihoods, ch. 9, Definition and Uses of Honey",
+        "url": "https://www.fao.org/4/i0842e/i0842e10.pdf",
+        "section": "Definition and uses; honey sac"
+      }
+    },
+    {
+      "id": "F03",
+      "text": "جوا الخلية، النحلة اللي جمعت الرحيق ممكن تسلّمه لنحلة تانية تكمل شغل العسل.",
+      "source": {
+        "name": "FAO: Beekeeping and Sustainable Livelihoods, ch. 9, Definition and Uses of Honey",
+        "url": "https://www.fao.org/4/i0842e/i0842e10.pdf",
+        "section": "Definition and uses; house bees"
+      }
+    },
+    {
+      "id": "F04",
+      "text": "النحل بيضيف للرحيق إنزيمات بتساعده يتحوّل لعسل.",
+      "source": {
+        "name": "Clemson Cooperative Extension: All About Honey (UC Davis copy)",
+        "url": "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/279185.pdf",
+        "section": "Floral Nectar becomes Honey; enzymes"
+      }
+    },
+    {
+      "id": "F05",
+      "text": "النحل بيهوّي بجناحاته جوّا الخلية عشان يساعد الميّه تتبخر من العسل اللي لسه بيتكوّن.",
+      "source": {
+        "name": "Clemson Cooperative Extension: All About Honey (UC Davis copy)",
+        "url": "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/279185.pdf",
+        "section": "Floral Nectar becomes Honey; fanning"
+      }
+    },
+    {
+      "id": "F06",
+      "text": "لما العسل ينضج جوّا القرص، النحل بيغطّي الخانات اللي فيها عسل بطبقة رفيعة من الشمع.",
+      "source": {
+        "name": "Clemson Cooperative Extension: All About Honey (UC Davis copy)",
+        "url": "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/279185.pdf",
+        "section": "Floral Nectar becomes Honey; capping"
+      }
+    },
+    {
+      "id": "F07",
+      "text": "النحل بيخزّن العسل عشان الخلية تلاقي أكل في الأيام اللي الزهور فيها قليلة.",
+      "source": {
+        "name": "FAO: Beekeeping and Sustainable Livelihoods, ch. 9, Definition and Uses of Honey",
+        "url": "https://www.fao.org/4/i0842e/i0842e10.pdf",
+        "section": "Uses of honey for bees"
+      }
+    },
+    {
+      "id": "F08",
+      "text": "نحلة العسل بتعمل رقصة مخصوصة عشان تقول لباقي النحل الأكل فين وعلى بُعد قد إيه.",
+      "source": {
+        "name": "Purdue University Extension: The Complex Life of the Honey Bee",
+        "url": "https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/mobile/ppp-116-pol-91.html",
+        "section": "Dancing for direction"
+      }
+    },
+    {
+      "id": "F09",
+      "text": "النحلة ممكن تفتكر شكل وريحة الزهور اللي زارتها وترجع لنفس المكان تاني.",
+      "source": {
+        "name": "Purdue University Extension: The Complex Life of the Honey Bee",
+        "url": "https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/mobile/ppp-116-pol-91.html",
+        "section": "Bees remember"
+      }
+    },
+    {
+      "id": "F10",
+      "text": "النحلة شايلة معاها سلتين صغيرين على رجليها اللي ورا، بتجمع فيهم حبوب اللقاح.",
+      "source": {
+        "name": "Purdue University Extension: The Complex Life of the Honey Bee",
+        "url": "https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/mobile/ppp-116-pol-91.html",
+        "section": "Bee factory; pollen baskets on hind legs"
+      }
+    },
+    {
+      "id": "F11",
+      "text": "شغل النحلة العاملة بيتغيّر مع عمرها: ممكن تشتغل جوّا الخلية الأول، وبعدين تخرج تجمع الرحيق واللقاح.",
+      "source": {
+        "name": "Purdue University Extension: The Complex Life of the Honey Bee",
+        "url": "https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/mobile/ppp-116-pol-91.html",
+        "section": "Acting as one"
+      }
+    },
+    {
+      "id": "F12",
+      "text": "الرحيق بيدي النحل سكريات للطاقة، وحبوب اللقاح مصدر مهم للبروتين بالنسبة له.",
+      "source": {
+        "name": "Purdue University Extension: The Complex Life of the Honey Bee",
+        "url": "https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/mobile/ppp-116-pol-91.html",
+        "section": "Bee factory; nectar vs pollen"
+      }
+    },
+    {
+      "id": "F13",
+      "text": "وهي بتتنقّل بين الزهور، نحلة العسل بتشيل معاها حبوب لقاح وبتساعد نباتات كتير تكوّن ثمار.",
+      "source": {
+        "name": "Purdue University Extension: The Complex Life of the Honey Bee",
+        "url": "https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/mobile/ppp-116-pol-91.html",
+        "section": "A Marvel of Nature; pollination"
+      }
+    },
+    {
+      "id": "F14",
+      "text": "حتى نفس نوع الزهرة، كمية الرحيق اللي بتطلّعها ممكن تختلف حسب الجو ووقت اليوم.",
+      "source": {
+        "name": "Clemson Cooperative Extension: All About Honey (UC Davis copy)",
+        "url": "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/279185.pdf",
+        "section": "Floral Nectar becomes Honey; nectar factors"
+      }
+    },
+    {
+      "id": "F15",
+      "text": "فيه عسل اسمه عسل الندوة العسلية؛ النحل ممكن يعمله من إفرازات سكرية بتبقى على النبات بدل رحيق الزهور.",
+      "source": {
+        "name": "FAO/WHO Codex Alimentarius: Standard for Honey CXS 12-1981",
+        "url": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%3A%2F%2Fworkspace.fao.org%2Fsites%2Fcodex%2FStandards%2FCXS%2B12-1981%2Fcxs_012e.pdf",
+        "section": "§2.1.2, honeydew honey"
+      }
+    },
+    {
+      "id": "F16",
+      "text": "لما العسل يتسمّى باسم زهرة، المقصود إن المصدر ده هو الغالب، مش شرط يكون الوحيد.",
+      "source": {
+        "name": "FAO/WHO Codex Alimentarius: Standard for Honey CXS 12-1981",
+        "url": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%3A%2F%2Fworkspace.fao.org%2Fsites%2Fcodex%2FStandards%2FCXS%2B12-1981%2Fcxs_012e.pdf",
+        "section": "§7.1.6, floral designation"
+      }
+    },
+    {
+      "id": "F17",
+      "text": "العسل متعدد الأزهار بييجي من كذا مصدر نباتي، من غير ما زهرة واحدة تكون هي الغالبة.",
+      "source": {
+        "name": "FAO: Beekeeping and Sustainable Livelihoods, ch. 9, Definition and Uses of Honey",
+        "url": "https://www.fao.org/4/i0842e/i0842e10.pdf",
+        "section": "Honey categories; multifloral"
+      }
+    },
+    {
+      "id": "F18",
+      "text": "نوع النبات اللي زاره النحل بيفرق في طعم العسل وريحته.",
+      "source": {
+        "name": "FAO/WHO Codex Alimentarius: Standard for Honey CXS 12-1981",
+        "url": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%3A%2F%2Fworkspace.fao.org%2Fsites%2Fcodex%2FStandards%2FCXS%2B12-1981%2Fcxs_012e.pdf",
+        "section": "§2.2, flavour and aroma"
+      }
+    },
+    {
+      "id": "F19",
+      "text": "ألوان العسل الطبيعي درجات كتير، من فاتح جدًا لبني غامق.",
+      "source": {
+        "name": "FAO/WHO Codex Alimentarius: Standard for Honey CXS 12-1981",
+        "url": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%3A%2F%2Fworkspace.fao.org%2Fsites%2Fcodex%2FStandards%2FCXS%2B12-1981%2Fcxs_012e.pdf",
+        "section": "§2.2, colour"
+      }
+    },
+    {
+      "id": "F20",
+      "text": "اللون لوحده مش حكم على جودة العسل؛ فيه عسل طازة ولونه بطبيعته غامق.",
+      "source": {
+        "name": "FAO: Beekeeping and Sustainable Livelihoods, ch. 9, Definition and Uses of Honey",
+        "url": "https://www.fao.org/4/i0842e/i0842e10.pdf",
+        "section": "Honey quality according to the consumer"
+      }
+    },
+    {
+      "id": "F21",
+      "text": "أغلب سكر العسل الطبيعي من نوعين اسمهم الفركتوز والجلوكوز.",
+      "source": {
+        "name": "FAO/WHO Codex Alimentarius: Standard for Honey CXS 12-1981",
+        "url": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%3A%2F%2Fworkspace.fao.org%2Fsites%2Fcodex%2FStandards%2FCXS%2B12-1981%2Fcxs_012e.pdf",
+        "section": "§2.2, composition"
+      }
+    },
+    {
+      "id": "F22",
+      "text": "العسل فيه ميّه بطبيعته، وكميتها ممكن تختلف من عسل للتاني.",
+      "source": {
+        "name": "FAO: Beekeeping and Sustainable Livelihoods, ch. 9, Definition and Uses of Honey",
+        "url": "https://www.fao.org/4/i0842e/i0842e10.pdf",
+        "section": "Constituents of honey"
+      }
+    },
+    {
+      "id": "F23",
+      "text": "مع إن طعمه حلو، العسل فيه أحماض طبيعية بتساهم في طعمه المميز.",
+      "source": {
+        "name": "FAO: Value-Added Products from Beekeeping, ch. 2, Honey (properties and uses)",
+        "url": "https://www.fao.org/4/w0076e/w0076e04.htm",
+        "section": "2.3, minor constituents and acidity"
+      }
+    },
+    {
+      "id": "F24",
+      "text": "متخصصين بيبصّوا على حبوب اللقاح اللي في العسل تحت الميكروسكوب عشان يعرفوا النحل زار نباتات إيه.",
+      "source": {
+        "name": "FAO: Beekeeping and Sustainable Livelihoods, ch. 9, Definition and Uses of Honey",
+        "url": "https://www.fao.org/4/i0842e/i0842e10.pdf",
+        "section": "Constituents; pollen analysis"
+      }
+    },
+    {
+      "id": "F25",
+      "text": "كل ما العسل يدفي، قوامه غالبًا بيخف وبيصبّ أسهل.",
+      "source": {
+        "name": "FAO: Value-Added Products from Beekeeping, ch. 2, Honey (properties and uses)",
+        "url": "https://www.fao.org/4/w0076e/w0076e04.htm",
+        "section": "2.2, viscosity"
+      }
+    },
+    {
+      "id": "F26",
+      "text": "العسل ممكن يبقى سايل أو متبلور أو فيه الاتنين مع بعض، وده ممكن يحصل طبيعي.",
+      "source": {
+        "name": "FAO/WHO Codex Alimentarius: Standard for Honey CXS 12-1981",
+        "url": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%3A%2F%2Fworkspace.fao.org%2Fsites%2Fcodex%2FStandards%2FCXS%2B12-1981%2Fcxs_012e.pdf",
+        "section": "§7.1.11(a), liquid and crystalline states"
+      }
+    },
+    {
+      "id": "F27",
+      "text": "الحبيبات اللي ممكن تظهر في العسل بتتكوّن لما جزء من الجلوكوز الطبيعي فيه يتبلور.",
+      "source": {
+        "name": "FAO: Value-Added Products from Beekeeping, ch. 2, Honey (properties and uses)",
+        "url": "https://www.fao.org/4/w0076e/w0076e04.htm",
+        "section": "2.2, glucose crystallisation"
+      }
+    },
+    {
+      "id": "F28",
+      "text": "مش كل الأنواع بتتبلور بنفس السرعة؛ تركيبة العسل وطريقة تخزينه بيفرقوا.",
+      "source": {
+        "name": "FAO: Value-Added Products from Beekeeping, ch. 2, Honey (properties and uses)",
+        "url": "https://www.fao.org/4/w0076e/w0076e04.htm",
+        "section": "2.2, crystallisation factors"
+      }
+    },
+    {
+      "id": "F29",
+      "text": "لو العسل حبّب مع الوقت، التبلور لوحده مش معناه إنه باظ.",
+      "source": {
+        "name": "Clemson Cooperative Extension: All About Honey (UC Davis copy)",
+        "url": "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/279185.pdf",
+        "section": "Food Safety Considerations; natural granulation"
+      }
+    },
+    {
+      "id": "F30",
+      "text": "لو بتحب العسل سايل، حمّام ميّه دافية مش مغلية ممكن يساعد حبيباته تدوب.",
+      "source": {
+        "name": "Clemson Cooperative Extension: All About Honey (UC Davis copy)",
+        "url": "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/279185.pdf",
+        "section": "Food Safety Considerations; warm water"
+      }
+    },
+    {
+      "id": "F31",
+      "text": "فيه عسل قوامه كريمي وسهل الفرد من تبلور ناعم ومقصود، مش لازم يكون فيه كريمة.",
+      "source": {
+        "name": "FAO: Beekeeping and Sustainable Livelihoods, ch. 9, Definition and Uses of Honey",
+        "url": "https://www.fao.org/4/i0842e/i0842e10.pdf",
+        "section": "Honey categories; creamed honey"
+      }
+    },
+    {
+      "id": "F32",
+      "text": "اقفل غطا برطمان العسل كويس: العسل بيمتص رطوبة من الهوا وهو مفتوح.",
+      "source": {
+        "name": "FAO: Beekeeping and Sustainable Livelihoods, ch. 9, Definition and Uses of Honey",
+        "url": "https://www.fao.org/4/i0842e/i0842e10.pdf",
+        "section": "Hygroscopicity; tight lids"
+      }
+    },
+    {
+      "id": "F33",
+      "text": "خلي المعلقة اللي بتاخد بيها العسل نضيفة وناشفة عشان ما تدخلش ميّه على البرطمان.",
+      "source": {
+        "name": "FAO: Beekeeping and Sustainable Livelihoods, ch. 9, Definition and Uses of Honey",
+        "url": "https://www.fao.org/4/i0842e/i0842e10.pdf",
+        "section": "Post-harvest handling and storage"
+      }
+    },
+    {
+      "id": "F34",
+      "text": "السخونة الزيادة ممكن تغيّر طعم العسل ولونه؛ خلّي البرطمان بعيد عن الحر الشديد.",
+      "source": {
+        "name": "Clemson Cooperative Extension: All About Honey (UC Davis copy)",
+        "url": "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/279185.pdf",
+        "section": "Food Safety Considerations; excessive heat"
+      }
+    },
+    {
+      "id": "F35",
+      "text": "العسل عادةً بيحتفظ بجودته مدة طويلة لو متخزّن صح، وبرضه اتّبع تاريخ وتعليمات العبوة.",
+      "source": {
+        "name": "FAO: Beekeeping and Sustainable Livelihoods, ch. 9, Definition and Uses of Honey",
+        "url": "https://www.fao.org/4/i0842e/i0842e10.pdf",
+        "section": "Post-harvest handling and storage"
+      }
+    },
+    {
+      "id": "F36",
+      "text": "فيه عسل بيتباع جوّا قرص الشمع نفسه، وفيه عسل سايل بيتحطّ فيه قطعة من القرص.",
+      "source": {
+        "name": "FAO/WHO Codex Alimentarius: Standard for Honey CXS 12-1981",
+        "url": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%3A%2F%2Fworkspace.fao.org%2Fsites%2Fcodex%2FStandards%2FCXS%2B12-1981%2Fcxs_012e.pdf",
+        "section": "§7.1.11(b–c), presentations"
+      }
+    },
+    {
+      "id": "F37",
+      "text": "من طرق فصل العسل عن قرص الشمع إن النحّال يلفّ الإطارات في جهاز اسمه الفرّاز.",
+      "source": {
+        "name": "FAO/WHO Codex Alimentarius: Standard for Honey CXS 12-1981",
+        "url": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%3A%2F%2Fworkspace.fao.org%2Fsites%2Fcodex%2FStandards%2FCXS%2B12-1981%2Fcxs_012e.pdf",
+        "section": "§7.1.10, methods of extraction"
+      }
+    },
+    {
+      "id": "F38",
+      "text": "العسل في بعض وصفات المخبوزات ممكن يساعدها تحتفظ بطراوتها مدة أطول.",
+      "source": {
+        "name": "FAO: Value-Added Products from Beekeeping, ch. 2, Honey (properties and uses)",
+        "url": "https://www.fao.org/4/w0076e/w0076e04.htm",
+        "section": "2.6, inclusion in baked goods and moisture"
+      }
+    },
+    {
+      "id": "F39",
+      "text": "العسل له مكان في حلويات تقليدية زي التوروني الإيطالي، وهو نوع من النوجا.",
+      "source": {
+        "name": "FAO: Value-Added Products from Beekeeping, ch. 2, Honey (properties and uses)",
+        "url": "https://www.fao.org/4/w0076e/w0076e04.htm",
+        "section": "2.6, traditional confectionery"
+      }
+    },
+    {
+      "id": "F40",
+      "text": "لو بتخبز بالعسل لأول مرة، جرّب وصفة معمولة للعسل من الأول بدل ما تبدّل السكر بنفس الكمية.",
+      "source": {
+        "name": "Clemson Cooperative Extension: All About Honey (UC Davis copy)",
+        "url": "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/279185.pdf",
+        "section": "Cooking with honey; choose recipes for honey"
+      }
+    },
+    {
+      "id": "F41",
+      "text": "العسل مش لازم يتاكل لوحده؛ ممكن تستخدمه للتحلية في المشروبات أو في وصفة بتحبها.",
+      "source": {
+        "name": "FAO: Beekeeping and Sustainable Livelihoods, ch. 9, Definition and Uses of Honey",
+        "url": "https://www.fao.org/4/i0842e/i0842e10.pdf",
+        "section": "Table honey; drinks and cooking"
+      }
+    },
+    {
+      "id": "F42",
+      "text": "سكر العسل طبيعي، بس لسه بيتحسب ضمن السكريات الحرة زي سكر التحلية.",
+      "source": {
+        "name": "NHS: Sugar: the facts",
+        "url": "https://www.nhs.uk/live-well/eat-well/food-types/how-does-sugar-in-our-diet-affect-our-health/",
+        "section": "Free sugars in honey"
+      }
+    },
+    {
+      "id": "F43",
+      "text": "ممنوع العسل للبيبي قبل ما يتم سنة، حتى لو هيتحط في الأكل أو المشروب.",
+      "source": {
+        "name": "CDC: Foods and Drinks to Avoid or Limit",
+        "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+        "section": "Honey before 12 months"
+      }
+    },
+    {
+      "id": "F44",
+      "text": "اختبار نقطة العسل في الميّه مش دليل مؤكد على نقاوته؛ فيه فحوص معملية مخصّصة للغرض ده.",
+      "source": {
+        "name": "FAO: Value-Added Products from Beekeeping, ch. 2, Honey (storage and quality control)",
+        "url": "https://openknowledge.fao.org/server/api/core/bitstreams/5213eea0-f344-4cb8-9c47-8a258e31c0a6/content/w0076e06.htm",
+        "section": "2.8, quality control and limits of field methods"
+      }
+    },
+    {
+      "id": "F45",
+      "text": "في مصر فيه عسل موالح وعسل برسيم؛ دي أسامي مرتبطة بالزهور اللي النحل بيجمع منها الرحيق.",
+      "source": {
+        "name": "Foods (2018): Discrimination of Clover and Citrus Honeys from Egypt",
+        "url": "https://www.mdpi.com/2304-8158/7/5/70",
+        "section": "§2.2 and §3.1.3, Egyptian samples"
+      }
+    },
+    {
+      "id": "F46",
+      "text": "عسل السدر واخد اسمه من شجر السدر، اللي النحل ممكن يجمع الرحيق من زهوره.",
+      "source": {
+        "name": "Applied Sciences (2022): Characterization of Sidr (Ziziphus spp.) Honey from Different Geographical Origins",
+        "url": "https://www.mdpi.com/2076-3417/12/18/9295",
+        "section": "Introduction; Ziziphus floral origin"
+      }
+    },
+    {
+      "id": "F47",
+      "text": "العسل أكثف من الميّه، يعني نفس الحجم منه بيبقى أتقل من الميّه.",
+      "source": {
+        "name": "FAO: Value-Added Products from Beekeeping, ch. 2, Honey (properties and uses)",
+        "url": "https://www.fao.org/4/w0076e/w0076e04.htm",
+        "section": "2.2, density"
+      }
+    },
+    {
+      "id": "F48",
+      "text": "بعض أنواع النحل من غير لسعة بتخزّن العسل في جيوب صغيرة بدل ما تخزّنه في أقراص.",
+      "source": {
+        "name": "FAO: Value-Added Products from Beekeeping, ch. 2, Honey (storage and quality control)",
+        "url": "https://openknowledge.fao.org/server/api/core/bitstreams/5213eea0-f344-4cb8-9c47-8a258e31c0a6/content/w0076e06.htm",
+        "section": "Different honeybee species; stingless bees"
+      }
+    },
+    {
+      "id": "F49",
+      "text": "الشغالة بتزور عشرات الزهور في الطلعة الواحدة قبل ما ترجع الخلية."
+    },
+    {
+      "id": "F50",
+      "text": "خلية قوية في الموسم ممكن يكون فيها عشرات الآلاف من النحل."
+    },
+    {
+      "id": "F51",
+      "text": "الملكة بتبيض مئات لآلاف البيض في اليوم في موسم النشاط."
+    },
+    {
+      "id": "F52",
+      "text": "النحل بيرقص رقصة على شكل رقم ٨ بتقول لباقي الخلية فين الزهور."
+    },
+    {
+      "id": "F53",
+      "text": "الشغالة بتعيش أسابيع في الصيف، والملكة بتعيش سنين."
+    },
+    {
+      "id": "F54",
+      "text": "النحل بيشوف ألوان مش بنشوفها، زي فوق البنفسجي."
+    },
+    {
+      "id": "F55",
+      "text": "للنحلة خمس عيون: اتنين مركبة وتلات بسيطة فوق راسها."
+    },
+    {
+      "id": "F56",
+      "text": "جناح النحلة بيضرب مئات المرات في الثانية."
+    },
+    {
+      "id": "F57",
+      "text": "النحل بيستخدم الشمس كبوصلة وهو طاير."
+    },
+    {
+      "id": "F58",
+      "text": "النحل بيفضل يرجع لنفس مكان الزهور طول ما فيه رحيق."
+    },
+    {
+      "id": "F59",
+      "text": "النحل بيطير كيلومترات من الخلية ويرجع بالرحيق."
+    },
+    {
+      "id": "F60",
+      "text": "الشمع بيتطلع من غدد في بطن النحلة الشغالة."
+    },
+    {
+      "id": "F61",
+      "text": "النحل بيبني العيون سداسية لأنها أوفر شكل في استخدام الشمع."
+    },
+    {
+      "id": "F62",
+      "text": "النحل بيقفل العيون بالشمع لما العسل يخلص نضجه."
+    },
+    {
+      "id": "F63",
+      "text": "البروبوليس مادة صمغية النحل بيجمعها من الشجر ويسد بيها شقوق الخلية."
+    },
+    {
+      "id": "F64",
+      "text": "غذاء الملكات هو الغذاء اللي بتتغذى عليه الملكة طول عمرها."
+    },
+    {
+      "id": "F65",
+      "text": "النحل بيهوّي الخلية بجناحاته عشان الرطوبة تقل."
+    },
+    {
+      "id": "F66",
+      "text": "الخلية بتحافظ على درجة حرارة شبه ثابتة جواها."
+    },
+    {
+      "id": "F67",
+      "text": "في الشتا النحل بيتكوّم على بعضه عشان الدفا."
+    },
+    {
+      "id": "F68",
+      "text": "النحل مش بيدخل في سبات شتوي زي حيوانات تانية."
+    },
+    {
+      "id": "F69",
+      "text": "ذكور النحل (الدكر) مش بيلسع، ومهمتها التلقيح بس."
+    },
+    {
+      "id": "F70",
+      "text": "النحلة الشغالة هي اللي بتلسع، وبتموت بعد اللسعة لو الجلد اتشال."
+    },
+    {
+      "id": "F71",
+      "text": "النحال بيستخدم الدخان عشان يهدّي الخلية قبل ما يفتحها."
+    },
+    {
+      "id": "F72",
+      "text": "لون العسل وطعمه بيتغيروا حسب الزهور اللي النحل جمع منها."
+    },
+    {
+      "id": "F73",
+      "text": "عسل الموالح بيروح لزهور الحمضيات، وعسل السدر لزهور شجرة السدر."
+    },
+    {
+      "id": "F74",
+      "text": "العسل بيتبلور طبيعي مع الوقت، والتبلور مش عيب."
+    },
+    {
+      "id": "F75",
+      "text": "التبلور بيحصل أسرع في العسل اللي فيه حبوب لقاح أكتر."
+    },
+    {
+      "id": "F76",
+      "text": "العسل بيمتص رطوبة من الهوا، عشان كده البرطمان لازم يتقفل كويس."
+    },
+    {
+      "id": "F77",
+      "text": "العسل حمضي بشكل خفيف، وده من أسباب إنه بيتحفظ مدة طويلة."
+    },
+    {
+      "id": "F78",
+      "text": "العسل بيتحفظ أحسن في مكان جاف بعيد عن الشمس."
+    },
+    {
+      "id": "F79",
+      "text": "كيلو العسل حجمه أصغر من كيلو المية لأنه أتقل منها."
+    },
+    {
+      "id": "F80",
+      "text": "النحل بيلقّح محاصيل كتير، وفايدته في الزراعة أكبر من العسل نفسه."
+    },
+    {
+      "id": "F81",
+      "text": "النحل بيمسك حبوب اللقاح في سلة صغيرة على رجليه."
+    },
+    {
+      "id": "F82",
+      "text": "في الخلية شغالات للتنظيف وشغالات حراسة على باب الخلية."
+    },
+    {
+      "id": "F83",
+      "text": "عسل كل منطقة طعمه مختلف لأن زهورها مختلفة."
+    },
+    {
+      "id": "F84",
+      "text": "لما الخلية تبقى زحمة، نص النحل بيروح مع ملكة جديدة وده اسمه التطريد."
+    },
+    {
+      "id": "F85",
+      "text": "الخلية بتعمل ملكة جديدة لما تحس إن الملكة القديمة ضعفت."
+    },
+    {
+      "id": "F86",
+      "text": "النحل بيخرج في النهار الدافي، وبيقل نشاطه في البرد."
+    },
+    {
+      "id": "F87",
+      "text": "ريحة كل خلية ليها بصمة خاصة بيها."
+    },
+    {
+      "id": "F88",
+      "text": "الشغالة بتنقل الرحيق في كيس جوّا جسمها وبتسلّمه لنحلة تانية في الخلية."
+    }
+  ],
+  "catalogue": [
+    {
+      "id": "citrus",
+      "name": "عسل موالح",
+      "displayed_price_egp": 200,
+      "displayed_pack": "1 كيلو",
+      "price_includes_delivery": false,
+      "price_status": "verified_catalogue_snapshot",
+      "what_it_is": "عسل موالح يعني عسل مرتبط برحيق زهور شجر الموالح. مش معناه إن فيه عصير موالح مضاف.",
+      "taste_and_colour": "ريحة الزهر واللمسة الفاكهية من الطعوم المعروفة في عسل زهر الموالح. العسل ممكن يبقى سايل أو يتحبّب مع الوقت.",
+      "use": "جرّبه لتحلية الشاي أو الينسون عشان طعم العسل يبان في المشروب.",
+      "benefits_and_limits": "عسل الموالح من أرقّ أنواع العسل: ريحة زهور الموالح واضحة، وطعم فاكهي خفيف، وحلاوة مش تقيلة، عشان كده طعمه بيبان في المشروب. بيظبط الشاي والينسون والليمون، وبيبقى تحفة مع الجبنة القريش في الفطار. فيه السكريات الطبيعية اللي في كل عسل، ومعاها مضادات الأكسدة الطبيعية اللي بتوجد في عسل الزهور. العسل ممكن يبقى سايل أو يتحبّب مع الوقت، والقوام بيتغير من دفعة للتانية بشكل طبيعي.",
+      "source_ids": [
+        "STAGING",
+        "CODEX",
+        "FAO9",
+        "CDC",
+        "NHS_PREG",
+        "MAYODIABETES",
+        "MAYOHONEY",
+        "NHB",
+        "EGYPT"
+      ],
+      "seller_gaps": [
+        "وصف طعم وقوام ولون الدفعة الحالية مش منشور.",
+        "مافيش تحليل غذائي خاص بالدفعة أو تعليمات حفظ خاصة منشورة."
+      ],
+      "audience": {
+        "suits": "اللي عايز يضيف طعم عسل لأكله أو مشروبه.",
+        "allergy": "لو عندك حساسية من العسل، تجنّبه.",
+        "children": "ممنوع العسل للأطفال قبل عمر سنة.",
+        "pregnancy": "العسل السادة ممكن في الحمل كأكل عادي لو مفيش مانع خاص. لو عندك سكر حمل احسبيه ضمن السكريات حسب خطة الأكل.",
+        "diabetes": "العسل بيتحسب ضمن السكريات وبيأثر على سكر الدم؛ اتّبع خطة الأكل بتاعتك.",
+        "safety_short": "تنبيه: العسل ممنوع للأطفال قبل سنة."
+      },
+      "storage": "اقفل العبوة كويس وخليها في مكان جاف وبعيد عن السخونة. استخدم معلقة نضيفة وناشفة واتبع تعليمات العبوة.",
+      "catalogue_price_egp": 200
+    },
+    {
+      "id": "clover",
+      "name": "عسل برسيم",
+      "displayed_price_egp": 150,
+      "displayed_pack": "1 كيلو",
+      "price_includes_delivery": false,
+      "price_status": "verified_catalogue_snapshot",
+      "what_it_is": "عسل برسيم يعني عسل مرتبط برحيق زهور البرسيم.",
+      "taste_and_colour": "عسل زهر البرسيم معروف بطعمه الحلو الخفيف. العسل ممكن يبقى سايل أو يتحبّب مع الوقت.",
+      "use": "اختيار عملي للفطار على التوست أو الزبادي، وتحلية يومية لو بتحب الطعم الخفيف.",
+      "benefits_and_limits": "عسل البرسيم هو العسل اليومي اللي معظم البيوت بتبدأ بيه: طعم حلو خفيف من غير تقل، لون فاتح، وقوام سايل. بيمشي مع أي حاجة بسيطة، توست أو زبادي أو شوفان، وبيحلّي كوباية الشاي من غير ما يغيّر طعمها. فيه سكريات طبيعية ومضادات أكسدة طبيعية زي كل عسل، وسعره بيخليه الاختيار العملي للاستخدام اليومي وللعيلة.",
+      "source_ids": [
+        "STAGING",
+        "CODEX",
+        "FAO9",
+        "CDC",
+        "NHS_PREG",
+        "MAYODIABETES",
+        "MAYOHONEY",
+        "NHB",
+        "EGYPT"
+      ],
+      "seller_gaps": [
+        "وصف طعم وقوام ولون الدفعة الحالية مش منشور.",
+        "مافيش تحليل غذائي خاص بالدفعة أو تعليمات حفظ خاصة منشورة."
+      ],
+      "audience": {
+        "suits": "اللي عايز يضيف طعم عسل لأكله أو مشروبه.",
+        "allergy": "لو عندك حساسية من العسل، تجنّبه.",
+        "children": "ممنوع العسل للأطفال قبل عمر سنة.",
+        "pregnancy": "العسل السادة ممكن في الحمل كأكل عادي لو مفيش مانع خاص. لو عندك سكر حمل احسبيه ضمن السكريات حسب خطة الأكل.",
+        "diabetes": "العسل بيتحسب ضمن السكريات وبيأثر على سكر الدم؛ اتّبع خطة الأكل بتاعتك.",
+        "safety_short": "تنبيه: العسل ممنوع للأطفال قبل سنة."
+      },
+      "storage": "اقفل العبوة كويس وخليها في مكان جاف وبعيد عن السخونة. استخدم معلقة نضيفة وناشفة واتبع تعليمات العبوة.",
+      "catalogue_price_egp": 150
+    },
+    {
+      "id": "sidr",
+      "name": "عسل سدر",
+      "displayed_price_egp": 800,
+      "displayed_pack": "1 كيلو",
+      "price_includes_delivery": false,
+      "price_status": "verified_catalogue_snapshot",
+      "what_it_is": "عسل من زهور شجر السدر.",
+      "taste_and_colour": "عسل زهور السدر له طعم حلو، ومنه أنواع معروفة بقوام تقيل.",
+      "use": "جرّبه على توست سادة لو عايز تميّز طعمه، أو اختاره كهدية لو بتحب تدي نوع مختلف.",
+      "benefits_and_limits": "السدر عسل زهور شجرة السدر، وأشهر أنواع العسل، ومن أغلى الأنواع عندنا، وليه مكانة في التراث الغذائي عند العرب. طعمه حلو غني مش سطحي، ولونه غامق، ومنه أنواع بقوام تقيل، وريحته دافية. بيتقدم على توست سادة أو مع الجبنة عشان طعمه يبان، وبيتبعت كهدية قيمة لحد بتحبه. فيه سكريات طبيعية ومضادات أكسدة طبيعية، والناس بتختاره للغذاء والعناية من زمان.",
+      "source_ids": [
+        "STAGING",
+        "CODEX",
+        "FAO9",
+        "CDC",
+        "NHS_PREG",
+        "MAYODIABETES",
+        "MAYOHONEY",
+        "SIDR",
+        "SIDRFLAVOUR"
+      ],
+      "seller_gaps": [
+        "الدفعة مش موصوفة من ناحية الطعم والقوام واللون، ولا بلد المنشأ مكتوبة.",
+        "مافيش تحليل غذائي خاص بالدفعة أو تعليمات حفظ خاصة منشورة."
+      ],
+      "audience": {
+        "suits": "اللي عايز يضيف طعم عسل لأكله أو مشروبه.",
+        "allergy": "لو عندك حساسية من العسل، تجنّبه.",
+        "children": "ممنوع العسل للأطفال قبل عمر سنة.",
+        "pregnancy": "العسل السادة ممكن في الحمل كأكل عادي لو مفيش مانع خاص. لو عندك سكر حمل احسبيه ضمن السكريات حسب خطة الأكل.",
+        "diabetes": "العسل بيتحسب ضمن السكريات وبيأثر على سكر الدم؛ اتّبع خطة الأكل بتاعتك.",
+        "safety_short": "تنبيه: العسل ممنوع للأطفال قبل سنة."
+      },
+      "storage": "اقفل العبوة كويس وخليها في مكان جاف وبعيد عن السخونة. استخدم معلقة نضيفة وناشفة واتبع تعليمات العبوة.",
+      "catalogue_price_egp": 800
+    },
+    {
+      "id": "mix",
+      "name": "عسل خلطة",
+      "displayed_price_egp": 900,
+      "displayed_pack": "1 كيلو",
+      "price_includes_delivery": false,
+      "price_status": "verified_catalogue_snapshot",
+      "what_it_is": "عسل خلطة من رحيق الدار.",
+      "taste_and_colour": "",
+      "use": "",
+      "benefits_and_limits": "عسل الخلطة خلطة من مصادر رحيق مختلفة، عشان تجمع أكتر من طعم في عبوة واحدة: حلاوة متوازنة، وطعم أغنى من العسل السادة، وريحة مركّبة مش نوع واحد. بينفع للفطار والتحلية والحلويات، وبيعجب اللي بيحب طعم عسل مش عادي ومش بيدوّر على نوع زهور معيّن. فيه سكريات طبيعية ومضادات أكسدة طبيعية زي كل عسل.",
+      "source_ids": [
+        "STAGING",
+        "CODEX",
+        "FAO9",
+        "CDC",
+        "NHS_PREG",
+        "MAYODIABETES",
+        "MAYOHONEY"
+      ],
+      "audience": {
+        "suits": "",
+        "allergy": "لو عندك حساسية من العسل، تجنّبه. ولو عندك حساسية من أكل أو منتجات نحل، راجع المكونات قبل الطلب.",
+        "children": "ممنوع العسل للأطفال قبل عمر سنة.",
+        "pregnancy": "راجعي مكوّنات الخلطة مع دكتورك لو في الحمل عندك مانع من أكلات معيّنة.",
+        "diabetes": "العسل بيتحسب ضمن السكريات وبيأثر على سكر الدم؛ اتّبع خطة الأكل بتاعتك.",
+        "safety_short": "تنبيه: العسل ممنوع للأطفال قبل سنة."
+      },
+      "storage": "اتّبع تعليمات الحفظ على العبوة.",
+      "seller_gaps": [
+        "مكونات الخلطة ونسبها ومسببات الحساسية مش منشورة.",
+        "الطعم/القوام/اللون، الاستخدام الأنسب، وأي معلومات غذائية خاصة أو حفظ بعد الفتح لازم تتأكد من المتجر."
+      ],
+      "catalogue_price_egp": 900
+    },
+    {
+      "id": "nut",
+      "name": "عسل بالمكسرات",
+      "displayed_price_egp": 280,
+      "displayed_pack": "1 كيلو",
+      "price_includes_delivery": false,
+      "price_status": "verified_catalogue_snapshot",
+      "what_it_is": "عسل بالمكسرات، فيه مكسرات مشكلة زي الكاجو واللوز والبندق.",
+      "taste_and_colour": "حلاوة العسل مع طعم المكسرات وقرمشة القطع.",
+      "use": "يناسب الفطار على الزبادي أو الشوفان، أو جرّبه فوق الحلو.",
+      "benefits_and_limits": "عسل بالمكسرات هو عسل طبيعي محشو بمكسرات مشكلة: كاجو ولوز وبندق، فبتاخد حلاوة العسل مع قرمشة المكسرات في كل معلقة. بيتحط على الزبادي أو الشوفان في الفطار، وفوق الكريب والحلو، وبيبقى هدية حلوة للي بيحب المكسرات. المكسرات بتضيف دهون صحية وبروتين وألياف، والعسل فيه سكريات طبيعية ومضادات أكسدة طبيعية.",
+      "source_ids": [
+        "STAGING",
+        "CODEX",
+        "FAO9",
+        "CDC",
+        "NHS_PREG",
+        "MAYODIABETES",
+        "MAYOHONEY",
+        "POLICY",
+        "FDA_ALLERGY",
+        "NUT_COMPOSITION",
+        "CHOKING",
+        "OWNER_NUTS"
+      ],
+      "audience": {
+        "suits": "اللي بيحب طعم العسل مع المكسرات، وما عندوش حساسية منها.",
+        "allergy": "لو عندك حساسية من المكسرات، تجنّبه. ولو عندك حساسية من العسل، تجنّبه برضه.",
+        "children": "ممنوع قبل سنة عشان العسل. المكسرات الكاملة أو المقطّعة ما تنفعش للأطفال الصغيرين، عشان ما يشرقوش.",
+        "pregnancy": "العسل والمكسرات ممكنين في الحمل كأكل عادي لو مفيش حساسية أو مانع خاص. لو عندك سكر حمل، احسبيه ضمن السكريات.",
+        "diabetes": "العسل بيتحسب ضمن السكريات وبيأثر على سكر الدم؛ اتّبع خطة الأكل بتاعتك.",
+        "safety_short": "تنبيه: فيه مكسرات (كاجو ولوز وبندق)، ممنوع لأي حد عنده حساسية منها، والعسل ممنوع للأطفال قبل سنة."
+      },
+      "storage": "اتّبع تعليمات الحفظ على العبوة، خصوصًا بعد الفتح، واستخدم معلقة ناشفة.",
+      "seller_gaps": [
+        "المؤكد مكسرات مشكلة فيها كاجو ولوز وبندق؛ باقي الأنواع وحجم القطع والنسب والتلامس مع مسببات الحساسية مش مؤكدة.",
+        "الطعم/القوام/اللون الدقيق، التحليل الغذائي، مدة الحفظ وبعد الفتح والتبريد."
+      ],
+      "catalogue_price_egp": 280
+    },
+    {
+      "id": "wax",
+      "name": "شمع عسل",
+      "displayed_price_egp": 200,
+      "displayed_pack": "1 كيلو",
+      "price_includes_delivery": false,
+      "price_status": "verified_catalogue_snapshot",
+      "what_it_is": "شمع النحل هو المادة اللي بيبني بيها النحل الأقراص.",
+      "taste_and_colour": "قوام الشمع متماسك.",
+      "use": "شمع النحل له استخدامات زي صناعة الشموع. قرص العسل المخصّص للأكل ممكن يتقدّم مع الجبنة أو الفطار.",
+      "benefits_and_limits": "شمع العسل هو اللي النحل بيبني بيه أقراص الخلية، وده اللي بيخلي قرص العسل حاجة كاملة: بتاكل العسل بشمعه، بقوام متماسك وطعم شمعي دافي مع حلاوة العسل. تجربة مختلفة تمامًا عن العسل المصفّى، وبتتقدم مع الجبنة والفطار. والشمع النضيف برّه الأكل ليه استخدامات معروفة في صناعة الشموع والوصفات الطبيعية. بيتحفظ جاف وبعيد عن السخونة.",
+      "source_ids": [
+        "STAGING",
+        "CODEX",
+        "FAO9",
+        "CDC",
+        "NHS_PREG",
+        "MAYODIABETES",
+        "MAYOHONEY",
+        "FAOWAX",
+        "PURDUE"
+      ],
+      "audience": {
+        "suits": "شمع النحل له استخدامات زي صناعة الشموع.",
+        "allergy": "لو عندك حساسية من منتجات النحل، ما تجربهوش من نفسك.",
+        "children": "ممنوع العسل للأطفال قبل سنة.",
+        "pregnancy": "العسل كأكل عادي ممكن في الحمل لو مفيش مانع خاص.",
+        "diabetes": "لو بتاكل عسل من القرص، احسب العسل ضمن السكريات.",
+        "safety_short": "تنبيه: العسل ممنوع للأطفال قبل سنة."
+      },
+      "storage": "الشمع المنفصل النضيف بيتحفظ في مكان جاف ومعتدل. اتّبع تعليمات الحفظ على العبوة.",
+      "seller_gaps": [
+        "هل ده شمع منفصل أو قرص بعسل؟ ولو للأكل، هل المنتج موضح عليه كده؟",
+        "شكل/لون العبوة، وصف الطعم أو القوام، تعليمات الحفظ ومعلومات المكونات والحساسية مش منشورة."
+      ],
+      "catalogue_price_egp": 200
+    },
+    {
+      "id": "royal_jelly",
+      "name": "غذاء ملكات",
+      "displayed_price_egp": 70,
+      "displayed_pack": "5 جرام",
+      "price_includes_delivery": false,
+      "price_status": "verified_catalogue_snapshot",
+      "what_it_is": "غذاء الملكات مادة بيعملها النحل العامل جوّا الخلية لتغذية الملكة واليرقات الصغيرة.",
+      "taste_and_colour": "غذاء الملكات الطازة لونه فاتح، قوامه شبه المعجون وطعمه لاذع مائل للحموضة.",
+      "use": "بيتضاف أحيانًا للعسل أو الزبادي.",
+      "benefits_and_limits": "غذاء الملكات هو الغذاء اللي النحل العامل بيعمله للملكة واليرقات الصغيرة، ومن أكتر منتجات النحل تركيزًا في مكوناته. قوامه شبه المعجون، لونه فاتح، وطعمه لاذع مائل للحموضة، عشان كده بيتاخد بكمية صغيرة. غني بالبروتين وبفيتامينات ومعادن طبيعية، وبيتضاف على العسل أو الزبادي في الفطار. ٥ جرام بتكفي فترة، وبيتحفظ في التلاجة.",
+      "source_ids": [
+        "STAGING",
+        "STORE",
+        "FAOROYAL",
+        "ROYAL_PREG",
+        "ANSES",
+        "TGA",
+        "CDC"
+      ],
+      "audience": {
+        "suits": "اللي بيدوّر على غذاء الملكات كإضافة للأكل.",
+        "allergy": "لو عندك حساسية من منتجات النحل أو ربو، تجنّبه؛ ممكن يسبب حساسية شديدة.",
+        "children": "للأطفال اسأل دكتور الأول؛ ولو غذاء الملكات مخلوط بعسل، ممنوع قبل سنة.",
+        "pregnancy": "في الحمل والرضاعة اسألي دكتورك قبل الاستخدام.",
+        "diabetes": "فيه سكريات بطبيعته. لو عندك سكر، اسأل دكتورك قبل الاستخدام.",
+        "safety_short": "تنبيه: ممنوع لأي حد عنده حساسية من منتجات النحل أو ربو، والعسل المخلوط بيه ممنوع للأطفال قبل سنة."
+      },
+      "storage": "غذاء الملكات الطازة محتاج حفظ بارد. اتّبع تعليمات الحفظ على العبوة.",
+      "seller_gaps": [
+        "طازة ولا مجفف ولا مخلوط؟ الطعم والقوام واللون للعبوة مش موثّقين.",
+        "المكونات والنسب ومعلومات الحساسية، التبريد أثناء التوصيل، الحفظ بعد الفتح وتاريخ الصلاحية لازم من الملصق."
+      ],
+      "catalogue_price_egp": 70
+    },
+    {
+      "id": "pollen",
+      "name": "حبوب لقاح فرط",
+      "displayed_price_egp": 200,
+      "displayed_pack": "ربع كيلو",
+      "price_includes_delivery": false,
+      "price_status": "verified_catalogue_snapshot",
+      "what_it_is": "حبوب لقاح النحل بيجمعها من الزهور، ومش هي العسل.",
+      "taste_and_colour": "حبيبات نحل صغيرة بألوان مختلفة حسب الزهور، وغالبًا فيها حلاوة خفيفة.",
+      "use": "حبوب اللقاح المخصّصة للأكل ممكن تتضاف على الزبادي.",
+      "benefits_and_limits": "حبوب اللقاح هي اللي النحل بيجمعه من الزهور: حبيبات صغيرة بألوان مختلفة، بطعم حلاوة خفيفة وقرمشة بسيطة، ومش هي العسل. بتتضاف على الزبادي أو العصير أو السلطة، وبتدي طعم مختلف وقيمة غذائية: بروتين وألياف وفيتامينات ومعادن طبيعية. بتتحفظ في عبوة مقفولة في مكان بارد وجاف بعيد عن النور.",
+      "source_ids": [
+        "STAGING",
+        "STORE",
+        "PURDUE",
+        "FAOPOLLEN",
+        "POLLEN_SAFETY",
+        "POLLEN_FOOD",
+        "ANSES",
+        "CDC"
+      ],
+      "audience": {
+        "suits": "اللي عايز يجرّب حبوب اللقاح كإضافة للأكل.",
+        "allergy": "لو عندك حساسية لقاح أو منتجات النحل أو عندك ربو، تجنّبها؛ ممكن تسبب حساسية شديدة.",
+        "children": "للأطفال اسأل دكتور الأول، ولو مخلوطة بعسل ممنوع قبل سنة.",
+        "pregnancy": "تجنّبي حبوب اللقاح في الحمل والرضاعة.",
+        "diabetes": "حبوب اللقاح فيها كربوهيدرات وسكريات بطبيعتها. لو عندك سكر، اسأل دكتورك قبل الاستخدام.",
+        "safety_short": "تنبيه: ممنوع لأي حد عنده حساسية من حبوب اللقاح أو منتجات النحل أو ربو."
+      },
+      "storage": "حبوب اللقاح المجفّفة بتتحفظ في عبوة مقفولة في مكان بارد وجاف وبعيد عن النور. الطازة محتاجة حفظ بارد. اتّبع تعليمات الحفظ على العبوة.",
+      "seller_gaps": [
+        "طازة ولا مجففة، وطعم/قوام/لون الدفعة ومصدرها مش موثّقين.",
+        "الملصق الغذائي ومعلومات الحساسية، تعليمات التبريد والحفظ بعد الفتح والصلاحية."
+      ],
+      "catalogue_price_egp": 200
+    }
+  ],
+  "faqs": [
+    {
+      "id": "Q01",
+      "question": "أنهي عسل أحسن؟",
+      "answer": "على حسب بتحب إيه وميزانيتك. لو عايز أقل سعر للكيلو بين الموالح والبرسيم والسدر، عندك البرسيم. لو عايز نوع زهور مختلف، ممكن تختار موالح أو سدر. مفيش نوع أحسن لكل الناس.",
+      "source_ids": [
+        "STORE"
+      ]
+    },
+    {
+      "id": "Q02",
+      "question": "إيه أكتر عسل بيتباع عندكم؟",
+      "answer": "عسل الموالح هو الأكثر مبيعًا عندنا.",
+      "source_ids": [
+        "OWNER"
+      ]
+    },
+    {
+      "id": "Q03",
+      "question": "إيه الفرق بين الموالح والبرسيم؟",
+      "answer": "الفرق الأساسي في مصدر الزهور: الموالح مرتبط بزهر شجر الموالح، والبرسيم بزهر البرسيم. ده ممكن يفرق في الطعم واللون. الموالح 200 ج.م للكيلو والبرسيم 150 ج.م للكيلو، قبل التوصيل.",
+      "source_ids": [
+        "STORE",
+        "EGYPT",
+        "CODEX"
+      ],
+      "price_bindings": {
+        "citrus": "citrus",
+        "clover": "clover"
+      }
+    },
+    {
+      "id": "Q04",
+      "question": "السدر يستاهل سعره؟",
+      "answer": "السدر ظاهر بـ800 ج.م للكيلو من غير التوصيل. هو عسل زهور شجرة السدر، وأشهر أنواع العسل، وسعره أعلى من الأنواع اليومية زي البرسيم والموالح. طعمه حلو غني ولونه غامق وريحته دافية، والناس بتقدمه كهدية أو مع الجبنة والتوست السادة. لو بتحب نوع زهور مميز وميزانيتك تناسبه، يستاهل.",
+      "source_ids": [
+        "STORE",
+        "SIDR"
+      ],
+      "price_bindings": {
+        "price": "sidr"
+      }
+    },
+    {
+      "id": "Q05",
+      "question": "إيه فوائد عسل الموالح؟",
+      "answer": "عسل الموالح من أرقّ أنواع العسل: ريحة زهور الموالح واضحة، طعم فاكهي خفيف، وحلاوة مش تقيلة، عشان كده طعمه بيبان في المشروب.\nبيظبط الشاي والينسون والليمون، وبيبقى تحفة مع الجبنة القريش في الفطار.\nفيه السكريات الطبيعية اللي في كل عسل، ومعاها مضادات الأكسدة الطبيعية اللي بتوجد في عسل الزهور.\nاقفل البرطمان كويس وخليه بعيد عن الحر والرطوبة.\nتنبيه: العسل ممنوع للأطفال قبل سنة.",
+      "source_ids": [
+        "STAGING",
+        "CODEX",
+        "FAO9",
+        "CDC",
+        "NHS_PREG",
+        "MAYODIABETES",
+        "MAYOHONEY",
+        "NHB",
+        "EGYPT"
+      ],
+      "response_mode": "verbatim"
+    },
+    {
+      "id": "Q06",
+      "question": "أنهي عسل يناسب البرد والكحة؟",
+      "answer": "العسل غذاء طبيعي ذكره القرآن الكريم ﴿فيه شفاء للناس﴾، وناس كتير بتستعمله للكحة بالعسل الدافي. لو الكحة شديدة أو مستمرة، اسأل دكتور. وتنبيه: العسل ممنوع للأطفال قبل سنة.",
+      "source_ids": [
+        "MAYOCOUGH",
+        "CDC"
+      ]
+    },
+    {
+      "id": "Q07",
+      "question": "أنهي عسل يديني طاقة؟",
+      "answer": "العسل غذاء طبيعي ذكره القرآن الكريم ﴿فيه شفاء للناس﴾، والسكريات الطبيعية اللي فيه بتدي طاقة. لو عايزه للتحلية في الفطار، اختار حسب ذوقك وميزانيتك.",
+      "source_ids": [
+        "FAO9",
+        "NHS"
+      ]
+    },
+    {
+      "id": "Q08",
+      "question": "ينفع لمريض السكر؟",
+      "answer": "كل أنواع العسل فيها سكر وبتأثر على سكر الدم، ومفيش عسل من غير سكر. الكمية بتتحسب ضمن خطة الأكل اليومية، ودكتورك أو أخصائي التغذية هو اللي يحدد الكمية المناسبة. مفيش نوع بنقول إنه مناسب للسكر أكتر من التاني — الفرق بينهم في الطعم والسعر.",
+      "source_ids": [
+        "MAYODIABETES",
+        "NHS"
+      ]
+    },
+    {
+      "id": "Q09",
+      "question": "ينفع أدي البيبي عسل؟",
+      "answer": "لا، مفيش عسل قبل ما يتم سنة، حتى لو هتحطه في أكل أو مشروب.",
+      "source_ids": [
+        "CDC"
+      ]
+    },
+    {
+      "id": "Q10",
+      "question": "أحفظ العسل إزاي؟",
+      "answer": "سيبه في عبوة نضيفة ومقفولة كويس، بعيد عن الحر والرطوبة. استخدم معلقة ناشفة واتّبع أي تعليمات مكتوبة على العبوة.",
+      "source_ids": [
+        "FAO9",
+        "CLEMSON"
+      ]
+    },
+    {
+      "id": "Q11",
+      "question": "العسل سكّر وبقى فيه حبيبات، ده معناه إنه مغشوش؟",
+      "answer": "لأ، التبلور بيحصل طبيعي ومش دليل على الغش أو الفساد لوحده. لو ليك قلق من ريحة غير معتادة أو مشكلة في العبوة كلّمنا على واتساب.",
+      "source_ids": [
+        "CODEX",
+        "CLEMSON"
+      ]
+    },
+    {
+      "id": "Q12",
+      "question": "أرجّع العسل سايل إزاي؟",
+      "answer": "حطّ البرطمان المناسب للحرارة في ميّه دافية مش مغلية، من غير ما الميّه تدخل لجواه، واستنى الحبيبات تدوب. بلاش حرارة شديدة.",
+      "source_ids": [
+        "CLEMSON"
+      ]
+    },
+    {
+      "id": "Q13",
+      "question": "أعرف العسل النقي بتجربة الميّه أو من اللون؟",
+      "answer": "لأ، الميّه أو اللون أو القوام لوحدهم مش دليل على النقاوة. قياس النقاوة له فحوص مخصّصة.",
+      "source_ids": [
+        "FAO2B",
+        "CODEX"
+      ]
+    },
+    {
+      "id": "Q14",
+      "question": "عسل الخلطة فيه إيه؟",
+      "answer": "ده عسل خلطة من رحيق الدار. لتفاصيل المكونات قبل الطلب، كلّمنا على واتساب. لو عندك حساسية من العسل، تجنّبه.",
+      "source_ids": [
+        "STORE"
+      ]
+    },
+    {
+      "id": "Q15",
+      "question": "العسل بالمكسرات بكام؟ وأنواع المكسرات إيه؟",
+      "answer": "لو عندك حساسية من المكسرات، تجنّبه. ده عسل بمكسرات مشكلة زي الكاجو واللوز والبندق.",
+      "source_ids": [
+        "STAGING",
+        "FDA_ALLERGY",
+        "OWNER_NUTS"
+      ],
+      "price_bindings": {
+        "price": "nut"
+      },
+      "live_price_line": {
+        "product_id": "nut",
+        "placement": "after_answer",
+        "label": "عسل بالمكسرات"
+      }
+    },
+    {
+      "id": "Q16",
+      "question": "الشمع بيتاكل؟",
+      "answer": "قرص العسل ممكن يتاكل بالشمع لو العبوة بتقول إنه مخصّص للأكل. ما تاكلش شمع مخصّص لاستخدام تاني.",
+      "source_ids": [
+        "STORE",
+        "CODEX"
+      ]
+    },
+    {
+      "id": "Q17",
+      "question": "غذاء الملكات بكام؟ آخد منه قد إيه؟",
+      "answer": "الـ5 جرام بـ70 ج.م من غير التوصيل. اتّبع تعليمات الاستخدام على العبوة. لو عندك حساسية من منتجات النحل أو ربو، تجنّبه.",
+      "source_ids": [
+        "STORE",
+        "FAOROYAL",
+        "TGA",
+        "ANSES"
+      ],
+      "price_bindings": {
+        "price": "royal_jelly"
+      }
+    },
+    {
+      "id": "Q18",
+      "question": "حبوب اللقاح بكام؟ تنفع للحساسية؟",
+      "answer": "حبوب اللقاح ممكن تسبب حساسية، فلو عندك حساسية من اللقاح أو ربو ما تاخدوش من نفسك. ربع كيلو حبوب لقاح فرط بـ200 ج.م من غير التوصيل، وبتتضاف على الزبادي أو العصير.",
+      "source_ids": [
+        "STORE",
+        "ANSES"
+      ],
+      "price_bindings": {
+        "price": "pollen"
+      }
+    },
+    {
+      "id": "Q19",
+      "question": "ينفع أطلب نص كيلو أو أخلط أكتر من صنف في الطلب؟",
+      "answer": "اختار الصنف والوزن من «طلب مخصص». ينفع تضيف أكتر من صنف لنفس الطلب.",
+      "source_ids": [
+        "CUSTOM"
+      ]
+    },
+    {
+      "id": "Q20",
+      "question": "أطلب من الموقع إزاي؟",
+      "answer": "اختار الأصناف والكمية واضغط «أضف للطلب». اكتب اسمك ورقم موبايلك، وضيف العنوان أو المحافظة عشان نقدر نراجع التوصيل. راجع طلبك قبل ما تضغط «تأكيد الطلب».",
+      "source_ids": [
+        "ORDER"
+      ]
+    },
+    {
+      "id": "Q21",
+      "question": "ينفع تطلب لي من الشات؟",
+      "answer": "أقدر أساعدك تجهّز الطلب: اختار النوع والوزن والعدد، وبعدها الاسم والموبايل والعنوان أو المحافظة. هوريك الملخص قبل ما الزر يسجّل الطلب؛ مش هنبعت حاجة من غير تأكيدك.",
+      "source_ids": [
+        "ORDER",
+        "POLICY"
+      ]
+    },
+    {
+      "id": "Q22",
+      "question": "التوصيل بكام؟ وبتوصلوا منطقتي؟",
+      "answer": "بنوصل لكل محافظات مصر. الأسعار المعروضة من غير التوصيل، وسعر التوصيل وميعاده بيتأكدوا معاك على واتساب قبل الشحن.",
+      "source_ids": [
+        "POLICY"
+      ]
+    },
+    {
+      "id": "Q23",
+      "question": "الأوردر هيوصل إمتى؟",
+      "answer": "ميعاد التوصيل بيتحدد حسب منطقتك، وبيتأكد معاك على واتساب قبل الشحن. الرد على واتساب بيكون في دقايق.",
+      "source_ids": [
+        "POLICY"
+      ]
+    },
+    {
+      "id": "Q24",
+      "question": "الدفع إزاي؟ كاش ولا تحويل؟",
+      "answer": "كل طرق الدفع متاحة: كاش عند الاستلام، المحافظ الإلكترونية زي فودافون كاش، إنستاباي، وبطاقة. طريقة الدفع بتتأكد معاك على واتساب بعد تسجيل الطلب. ما تبعتش بيانات بطاقتك في الشات.",
+      "source_ids": [
+        "POLICY",
+        "ORDER"
+      ]
+    },
+    {
+      "id": "Q25",
+      "question": "لو المنتج مختلف أو البرطمان اتكسر في الشحن أعمل إيه؟",
+      "answer": "لو التغليف فيه مشكلة أو البرطمان وصل مكسور، كلّمنا على واتساب ومعاك صورة في نفس يوم الاستلام. لو المنتج مختلف عن اللي اتأكد عليه، بنبدّله على حسابنا أو بنرجّع قيمته.",
+      "source_ids": [
+        "POLICY"
+      ]
+    },
+    {
+      "id": "Q26",
+      "question": "أقدر أرجّع البرطمان بعد ما أفتحه؟",
+      "answer": "لو فيه أي مشكلة في العسل، الفريق بيتأكد معاك وياخد عينة. لو المشكلة اتأكدت، بنرجّعلك تمن العسل ومصاريف التوصيل كمان. كلّمنا من زر واتساب اللي في الموقع، أو من صفحة السياسات، وهنرد عليك في دقايق.",
+      "source_ids": [
+        "POLICY"
+      ]
+    },
+    {
+      "id": "Q27",
+      "question": "رقم واتساب كام؟",
+      "answer": "كلّمنا من زر واتساب اللي في الموقع، أو من صفحة السياسات — الرقم مكتوب هناك. تقدر كمان تسيب رقمك في الطلب وإحنا بنكلمك.",
+      "source_ids": [
+        "POLICY"
+      ]
+    },
+    {
+      "id": "Q28",
+      "question": "تأكيد الطلب يعني اتشحن أو اتدفع؟",
+      "answer": "تأكيدك على الموقع بيسجّل طلبك، وكل جديد في الطلب — التوصيل والدفع والشحن — بيوصلك على واتساب.",
+      "source_ids": [
+        "ORDER",
+        "POLICY"
+      ]
+    },
+    {
+      "id": "Q29",
+      "question": "عايز كيلو موالح وكيلو برسيم، الحساب كام؟",
+      "answer": "لو كيلو من كل نوع بالسعر المعروض، الموالح 200 ج.م والبرسيم 150 ج.م: الإجمالي 350 ج.م قبل التوصيل. تحب تجهّز الطلب بالوزنين دول؟",
+      "source_ids": [
+        "STORE",
+        "ORDER"
+      ],
+      "price_bindings": {
+        "citrus": "citrus",
+        "clover": "clover",
+        "total": "citrus+clover"
+      }
+    },
+    {
+      "id": "Q30",
+      "question": "عندكم عسل خلفة؟",
+      "answer": "الصنف عندنا اسمه عسل خلطة. تقصد ده؟",
+      "source_ids": [
+        "STORE"
+      ]
+    },
+    {
+      "id": "Q31",
+      "question": "هل عسل المكسرات من غير إضافات؟",
+      "answer": "لو عندك حساسية من المكسرات، تجنّبه. ده عسل بمكسرات مشكلة زي الكاجو واللوز والبندق.",
+      "source_ids": [
+        "STORE",
+        "CODEX",
+        "OWNER_NUTS",
+        "FDA_ALLERGY"
+      ]
+    },
+    {
+      "id": "Q32",
+      "question": "ينفع أحط العسل على الزبادي أو في الشاي؟",
+      "answer": "ينفع كتحلية على الزبادي أو في مشروب بتحبه. خليك فاكر إنه بيتحسب ضمن السكريات، حتى لو طبيعي.",
+      "source_ids": [
+        "FAO9",
+        "NHS"
+      ]
+    },
+    {
+      "id": "Q33",
+      "question": "بياناتي بتتستخدم في إيه؟",
+      "answer": "لما تأكد طلبك، الاسم والموبايل والعنوان والملاحظات اللي دخلتها بتتبعت للمتجر عشان يجهّز الطلب ويتواصل معاك للتوصيل. لأسئلة حذف بيانات الطلب أو الاطلاع عليها كلّم المتجر على واتساب.",
+      "source_ids": [
+        "ORDER",
+        "POLICY"
+      ]
+    },
+    {
+      "id": "Q34",
+      "question": "ينفع أدهن العسل على جرح؟",
+      "answer": "ما تستخدمش عسل الأكل على جرح. العسل الطبي المجهّز لاستخدام الجروح منتج مختلف. اسأل دكتور أو صيحي إيه المناسب لحالتك.",
+      "source_ids": [
+        "MAYOHONEY"
+      ]
+    },
+    {
+      "id": "Q35",
+      "question": "إيه فايدة عسل البرسيم؟",
+      "answer": "عسل البرسيم هو العسل اليومي اللي معظم البيوت بتبدأ بيه: طعم حلو خفيف من غير تقل، لون فاتح، وقوام سايل.\nبيمشي مع أي حاجة بسيطة، توست أو زبادي أو شوفان، وبيحلّي كوباية الشاي من غير ما يغيّر طعمها.\nفيه سكريات طبيعية ومضادات أكسدة طبيعية زي كل عسل، وسعره بيخليه الاختيار العملي للاستخدام اليومي وللعيلة.\nاحفظه مقفول في مكان جاف بعيد عن الحر.\nتنبيه: العسل ممنوع للأطفال قبل سنة.",
+      "source_ids": [
+        "STAGING",
+        "CODEX",
+        "FAO9",
+        "CDC",
+        "NHS_PREG",
+        "MAYODIABETES",
+        "MAYOHONEY",
+        "NHB",
+        "EGYPT"
+      ],
+      "response_mode": "verbatim"
+    },
+    {
+      "id": "Q36",
+      "question": "إيه فايدة عسل السدر؟",
+      "answer": "السدر عسل زهور شجرة السدر، وأشهر أنواع العسل، ومن أغلى الأنواع عندنا، وليه مكانة في التراث الغذائي عند العرب.\nطعمه حلو غني مش سطحي، ولونه غامق، ومنه أنواع بقوام تقيل، وريحته دافية.\nبيتقدم على توست سادة أو مع الجبنة عشان طعمه يبان، وبيتبعت كهدية قيمة لحد بتحبه.\nفيه سكريات طبيعية ومضادات أكسدة طبيعية، والناس بتختاره للغذاء والعناية من زمان.\nخليه في برطمان مقفول بعيد عن الحر والرطوبة.\nتنبيه: العسل ممنوع للأطفال قبل سنة.",
+      "source_ids": [
+        "STAGING",
+        "CODEX",
+        "FAO9",
+        "CDC",
+        "NHS_PREG",
+        "MAYODIABETES",
+        "MAYOHONEY",
+        "SIDR",
+        "SIDRFLAVOUR"
+      ],
+      "response_mode": "verbatim"
+    },
+    {
+      "id": "Q37",
+      "question": "إيه فايدة عسل الخلطة؟",
+      "answer": "عسل الخلطة خلطة من مصادر رحيق مختلفة، عشان تجمع أكتر من طعم في عبوة واحدة: حلاوة متوازنة، وطعم أغنى من العسل السادة، وريحة مركّبة مش نوع واحد.\nبينفع للفطار والتحلية والحلويات، وبيعجب اللي بيحب طعم عسل مش عادي.\nفيه سكريات طبيعية ومضادات أكسدة طبيعية زي كل عسل.\nاتّبع تعليمات الحفظ على العبوة. ولو عندك حساسية من أكل معيّن، راجع المكونات معانا على واتساب قبل الطلب.\nتنبيه: العسل ممنوع للأطفال قبل سنة.",
+      "source_ids": [
+        "STAGING",
+        "CODEX",
+        "FAO9",
+        "CDC",
+        "NHS_PREG",
+        "MAYODIABETES",
+        "MAYOHONEY"
+      ],
+      "response_mode": "verbatim"
+    },
+    {
+      "id": "Q38",
+      "question": "إيه فايدة عسل المكسرات؟",
+      "answer": "عسل بالمكسرات هو عسل طبيعي محشو بمكسرات مشكلة: كاجو ولوز وبندق، فبتاخد حلاوة العسل مع قرمشة المكسرات في كل معلقة.\nبيتحط على الزبادي أو الشوفان في الفطار، وفوق الكريب والحلو، وبيبقى هدية حلوة للي بيحب المكسرات.\nالمكسرات بتضيف دهون صحية وبروتين وألياف، والعسل فيه سكريات طبيعية ومضادات أكسدة طبيعية.\nاتّبع تعليمات الحفظ على العبوة، واستخدم معلقة ناشفة.\nتنبيه: فيه مكسرات (كاجو ولوز وبندق)، ممنوع لأي حد عنده حساسية منها، والعسل ممنوع للأطفال قبل سنة.",
+      "source_ids": [
+        "STAGING",
+        "CODEX",
+        "FAO9",
+        "CDC",
+        "NHS_PREG",
+        "MAYODIABETES",
+        "MAYOHONEY",
+        "POLICY",
+        "FDA_ALLERGY",
+        "NUT_COMPOSITION",
+        "CHOKING",
+        "OWNER_NUTS"
+      ],
+      "response_mode": "verbatim",
+      "price_bindings": {
+        "price": "nut"
+      },
+      "live_price_line": {
+        "product_id": "nut",
+        "placement": "after_answer",
+        "label": "عسل بالمكسرات"
+      }
+    },
+    {
+      "id": "Q39",
+      "question": "إيه فايدة شمع العسل؟",
+      "answer": "شمع العسل هو اللي النحل بيبني بيه أقراص الخلية، وده اللي بيخلي قرص العسل حاجة كاملة: بتاكل العسل بشمعه، بقوام متماسك وطعم شمعي دافي مع حلاوة العسل.\nتجربة مختلفة تمامًا عن العسل المصفّى، وبتتقدم مع الجبنة والفطار.\nوالشمع النضيف برّه الأكل ليه استخدامات معروفة في صناعة الشموع والوصفات الطبيعية.\nبيتحفظ جاف وبعيد عن السخونة.\nتنبيه: ما تاكلش شمع مش مخصّص للأكل، والعسل ممنوع للأطفال قبل سنة.",
+      "source_ids": [
+        "STAGING",
+        "CODEX",
+        "FAO9",
+        "CDC",
+        "NHS_PREG",
+        "MAYODIABETES",
+        "MAYOHONEY",
+        "FAOWAX",
+        "PURDUE"
+      ],
+      "response_mode": "verbatim"
+    },
+    {
+      "id": "Q40",
+      "question": "إيه فايدة غذاء ملكات النحل؟",
+      "answer": "غذاء الملكات هو الغذاء اللي النحل العامل بيعمله للملكة واليرقات الصغيرة، ومن أكتر منتجات النحل تركيزًا في مكوناته.\nقوامه شبه المعجون، لونه فاتح، وطعمه لاذع مائل للحموضة، عشان كده بيتاخد بكمية صغيرة: بيتضاف على العسل أو الزبادي، والعسل بيخفف طعمه اللاذع.\nغني بالبروتين وبفيتامينات ومعادن طبيعية.\nبيتحفظ في التلاجة، واتّبع تعليمات العبوة.\nتنبيه: ممنوع لأي حد عنده حساسية من منتجات النحل أو ربو، والعسل المخلوط بيه ممنوع للأطفال قبل سنة.",
+      "source_ids": [
+        "STAGING",
+        "STORE",
+        "FAOROYAL",
+        "ROYAL_PREG",
+        "ANSES",
+        "TGA",
+        "CDC"
+      ],
+      "response_mode": "verbatim"
+    },
+    {
+      "id": "Q41",
+      "question": "إيه فايدة حبوب اللقاح؟",
+      "answer": "حبوب اللقاح هي اللي النحل بيجمعه من الزهور: حبيبات صغيرة بألوان مختلفة، بطعم حلاوة خفيفة وقرمشة بسيطة، ومش هي العسل («خبز النحل» حاجة تانية: لقاح بيتخمّر جوّا الخلية).\nبتتضاف على الزبادي أو العصير أو السلطة، وبتدي طعم مختلف وقيمة غذائية: بروتين وألياف وفيتامينات ومعادن طبيعية.\nبتتحفظ في عبوة مقفولة في مكان بارد وجاف بعيد عن النور.\nتنبيه: ممنوع لأي حد عنده حساسية من حبوب اللقاح أو منتجات النحل أو ربو.",
+      "source_ids": [
+        "STAGING",
+        "STORE",
+        "PURDUE",
+        "FAOPOLLEN",
+        "POLLEN_SAFETY",
+        "POLLEN_FOOD",
+        "ANSES",
+        "CDC"
+      ],
+      "response_mode": "verbatim"
+    },
+    {
+      "id": "Q42",
+      "question": "أحفظ حبوب اللقاح إزاي؟",
+      "answer": "حبوب اللقاح المجفّفة تتحفظ مقفولة في مكان بارد وجاف وبعيد عن النور. الطازة محتاجة حفظ بارد. اتّبع المكتوب على العبوة.",
+      "source_ids": [
+        "STAGING",
+        "STORE",
+        "PURDUE",
+        "FAOPOLLEN",
+        "POLLEN_SAFETY",
+        "POLLEN_FOOD",
+        "ANSES",
+        "CDC"
+      ]
+    },
+    {
+      "id": "Q43",
+      "question": "غذاء الملكات لازم يتحط في التلاجة؟",
+      "answer": "غذاء الملكات الطازة محتاج حفظ بارد. اتّبع تعليمات الحفظ والتاريخ المكتوبين على العبوة.",
+      "source_ids": [
+        "STAGING",
+        "STORE",
+        "FAOROYAL",
+        "ROYAL_PREG",
+        "ANSES",
+        "TGA",
+        "CDC"
+      ]
+    },
+    {
+      "id": "Q44",
+      "question": "أحفظ شمع العسل إزاي؟",
+      "answer": "الشمع المنفصل النضيف بيتحفظ في مكان جاف ومعتدل. اتّبع تعليمات الحفظ على العبوة.",
+      "source_ids": [
+        "STAGING",
+        "CODEX",
+        "FAO9",
+        "CDC",
+        "NHS_PREG",
+        "MAYODIABETES",
+        "MAYOHONEY",
+        "FAOWAX",
+        "PURDUE"
+      ]
+    },
+    {
+      "id": "Q45",
+      "question": "ينفع العسل للحامل؟",
+      "answer": "العسل السادة ممكن في الحمل كأكل عادي لو مفيش مانع خاص. لو عندك سكر حمل، احسبيه ضمن السكريات حسب خطة الأكل.",
+      "source_ids": [
+        "NHS_PREG",
+        "MAYODIABETES",
+        "STORE"
+      ]
+    },
+    {
+      "id": "Q46",
+      "question": "إيه اللي يناسب الفطار أو المشروب أو الهدية؟",
+      "answer": "للمشروب جرّب الموالح، وللفطار البرسيم على التوست أو الزبادي. لو عايز هدية بنوع مختلف ممكن تختار السدر. والعسل بالمكسرات ينفع على الزبادي أو الحلو لو مفيش حساسية مكسرات.",
+      "source_ids": [
+        "STAGING",
+        "FAO9",
+        "NHB",
+        "FDA_ALLERGY"
+      ]
+    },
+    {
+      "id": "Q47",
+      "question": "فيه عروض أو خصم؟",
+      "answer": "بنعمل عروض من وقت للتاني، وكل عرض جديد بينزل على الموقع وصفحة الفيسبوك بتاعتنا. لو فيه عرض ساري دلوقتي، هتلاقيه على الموقع، وأي جديد بيوصلك من زر واتساب اللي في الموقع.",
+      "response_mode": ""
+    },
+    {
+      "id": "Q48",
+      "question": "بتقبلوا فودافون كاش أو إنستاباي؟",
+      "answer": "أيوه. كل طرق الدفع متاحة: كاش عند الاستلام، المحافظ الإلكترونية زي فودافون كاش، إنستاباي، وبطاقة. الطريقة بتتأكد معاك على واتساب بعد تسجيل الطلب.",
+      "response_mode": ""
+    },
+    {
+      "id": "Q49",
+      "question": "طلبي فين؟ وبتوصلوا إمتى؟",
+      "answer": "بنوصل لكل محافظات مصر. مصاريف الشحن بتتأكد معاك قبل ما نرسل الطلب، وبنكلمك على الرقم اللي بتكتبه في الطلب لو محتاجين نأكد أي حاجة.",
+      "response_mode": ""
+    }
+  ],
+  "sources": {
+    "STORE": {
+      "name": "رحيق الدار: كتالوج المتجر المباشر",
+      "url": "https://store.raheeq.workers.dev/#products"
+    },
+    "ORDER": {
+      "name": "رحيق الدار: نموذج الطلب",
+      "url": "https://store.raheeq.workers.dev/#order"
+    },
+    "CUSTOM": {
+      "name": "رحيق الدار: الطلب المخصص",
+      "url": "https://store.raheeq.workers.dev/#custom"
+    },
+    "POLICY": {
+      "name": "رحيق الدار: السياسات والتواصل",
+      "url": "https://store.raheeq.workers.dev/policies.html"
+    },
+    "CODEX": {
+      "name": "FAO/WHO Codex Alimentarius: Standard for Honey CXS 12-1981",
+      "url": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%3A%2F%2Fworkspace.fao.org%2Fsites%2Fcodex%2FStandards%2FCXS%2B12-1981%2Fcxs_012e.pdf"
+    },
+    "FAO9": {
+      "name": "FAO: Beekeeping and Sustainable Livelihoods, ch. 9, Definition and Uses of Honey",
+      "url": "https://www.fao.org/4/i0842e/i0842e10.pdf"
+    },
+    "FAO2A": {
+      "name": "FAO: Value-Added Products from Beekeeping, ch. 2, Honey (properties and uses)",
+      "url": "https://www.fao.org/4/w0076e/w0076e04.htm"
+    },
+    "FAO2B": {
+      "name": "FAO: Value-Added Products from Beekeeping, ch. 2, Honey (storage and quality control)",
+      "url": "https://openknowledge.fao.org/server/api/core/bitstreams/5213eea0-f344-4cb8-9c47-8a258e31c0a6/content/w0076e06.htm"
+    },
+    "CLEMSON": {
+      "name": "Clemson Cooperative Extension: All About Honey (UC Davis copy)",
+      "url": "https://ucfoodsafety.ucdavis.edu/sites/g/files/dgvnsk7366/files/inline-files/279185.pdf"
+    },
+    "PURDUE": {
+      "name": "Purdue University Extension: The Complex Life of the Honey Bee",
+      "url": "https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/mobile/ppp-116-pol-91.html"
+    },
+    "NHS": {
+      "name": "NHS: Sugar: the facts",
+      "url": "https://www.nhs.uk/live-well/eat-well/food-types/how-does-sugar-in-our-diet-affect-our-health/"
+    },
+    "CDC": {
+      "name": "CDC: Foods and Drinks to Avoid or Limit",
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+    },
+    "MAYOCOUGH": {
+      "name": "Mayo Clinic: Honey: An effective cough remedy?",
+      "url": "https://www.mayoclinic.org/symptoms/cough/expert-answers/honey/faq-20058031"
+    },
+    "MAYODIABETES": {
+      "name": "Mayo Clinic: Diabetes foods: Can I substitute honey for sugar?",
+      "url": "https://www.mayoclinic.org/diseases-conditions/diabetes/expert-answers/diabetes/faq-20058487"
+    },
+    "MAYOHONEY": {
+      "name": "Mayo Clinic: Honey",
+      "url": "https://www.mayoclinic.org/drugs-supplements-honey/art-20363819"
+    },
+    "EGYPT": {
+      "name": "Foods (2018): Discrimination of Clover and Citrus Honeys from Egypt",
+      "url": "https://www.mdpi.com/2304-8158/7/5/70"
+    },
+    "SIDR": {
+      "name": "Applied Sciences (2022): Characterization of Sidr (Ziziphus spp.) Honey from Different Geographical Origins",
+      "url": "https://www.mdpi.com/2076-3417/12/18/9295"
+    },
+    "ANSES": {
+      "name": "ANSES: Pollen allergies and food supplements",
+      "url": "https://www.anses.fr/en/news/pollen-allergies-and-food-supplements-anses-reminds-consumers-precautions-be-taken"
+    },
+    "TGA": {
+      "name": "Australian Therapeutic Goods Administration: Royal Jelly warnings",
+      "url": "https://www.tga.gov.au/resources/advertising-permissions/royal-jelly"
+    },
+    "FAOROYAL": {
+      "name": "FAO: Value-Added Products from Beekeeping, ch. 6, Royal Jelly",
+      "url": "https://www.fao.org/4/w0076e/w0076e16.htm"
+    },
+    "OWNER": {
+      "name": "إفادة صاحب المتجر: الأكثر مبيعًا",
+      "type": "merchant_statement",
+      "url": null
+    },
+    "STAGING": {
+      "name": "رحيق الدار: الكتالوج في نسخة المعاينة",
+      "url": "https://store-preview.raheeq.workers.dev/"
+    },
+    "NHB": {
+      "name": "National Honey Board: Honey Varietals (Orange Blossom and Clover)",
+      "url": "https://honey.com/about-honey/honey-varietals"
+    },
+    "SIDRFLAVOUR": {
+      "name": "Slow Food: Spiny Jujube Honey, one regional example",
+      "url": "https://www.fondazioneslowfood.com/en/ark-of-taste-slow-food/spiny-jujube-honey/"
+    },
+    "NHS_PREG": {
+      "name": "NHS inform: Eating well in pregnancy",
+      "url": "https://www.nhsinform.scot/ready-steady-baby/pregnancy/looking-after-yourself-and-your-baby/eating-well-in-pregnancy"
+    },
+    "FDA_ALLERGY": {
+      "name": "FDA: Food Allergies",
+      "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies"
+    },
+    "FAOPOLLEN": {
+      "name": "FAO: Value-Added Products from Beekeeping, ch. 3, Pollen, sections 3.3 and 3.8",
+      "url": "https://www.fao.org/4/w0076e/w0076e10.htm"
+    },
+    "POLLEN_SAFETY": {
+      "name": "MedlinePlus: Bee Pollen",
+      "url": "https://medlineplus.gov/druginfo/natural/78.html"
+    },
+    "POLLEN_FOOD": {
+      "name": "Coatings (2018): The Case of Bee Pollen Yoghurt",
+      "url": "https://www.mdpi.com/2079-6412/8/12/423"
+    },
+    "ROYAL_PREG": {
+      "name": "WebMD: Royal Jelly, pregnancy safety summary",
+      "url": "https://www.webmd.com/vitamins/ai/ingredientmono-503/royal-jelly/"
+    },
+    "FAOWAX": {
+      "name": "FAO: Value-Added Products from Beekeeping, ch. 4, Beeswax, sections 4.5 and 4.8",
+      "url": "https://www.fao.org/4/w0076e/w0076e12.htm"
+    },
+    "NUT_COMPOSITION": {
+      "name": "Harvard T.H. Chan School of Public Health: Nuts for the Heart",
+      "url": "https://nutritionsource.hsph.harvard.edu/nuts-for-the-heart/"
+    },
+    "CHOKING": {
+      "name": "CDC: Choking Hazards",
+      "url": "https://cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html"
+    },
+    "OWNER_NUTS": {
+      "name": "إفادة صاحب رحيق الدار عن مكونات عسل المكسرات، 17 ديسمبر 2026",
+      "type": "merchant_statement",
+      "url": null
+    }
+  },
+  "review_notes": {
+    "not_for_customer_display": true,
+    "nut_honey": "الكتالوج المعتمد في المعاينة: 280 ج.م / 1 كيلو. السعر اللي اختاره المتجر تم التحقق منه في المعاينة؛ رقم مرجعي للاختبار، وخدمة الكتالوج/السلة هي المرجع عند الرد. صاحب المتجر أكد مكسرات مشكلة منها الكاجو واللوز والبندق؛ ما نضيفش قائمة ثابتة أو مقارنة في درجة الحلاوة. سطر السعر بعد الإجابة عشان تنبيه الحساسية ييجي الأول.",
+    "unknown_product_details": "راجع seller_gaps لكل صنف للحصول على الصور والملصقات والوصف الناقص. الخانات دي للمراجعة، مش مادة للإجابة بالافتراض.",
+    "bestseller": "إفادة صاحب المتجر فقط، لا ترتيب مبيعات آخر ولا مدة أو نسبة. لتعديلها عدّل إجابة Q02.",
+    "data_privacy_before_release": "لو هيستخدم الشات خدمة خارجية، ما تمرّرش لها بيانات الطلب من غير مراجعة الإفصاح والخصوصية. خانات الطلب المعتمدة هي وجهة البيانات، مش نص الشات العام.",
+    "dropped_unsupported_or_overstated_count": 11,
+    "price_data_contract": "catalogue_price_egp is the catalogue snapshot. displayed_price_egp is retained for schema compatibility and has the same value. Resolve prices live from the validated catalogue and order cart; never use rendered UI text or literal FAQ prices as authority.",
+    "pricing_checked_at_source": "STAGING",
+    "customer_visibility": "Seller gaps and review notes are editorial only. Exclude them from any prompt, tool result, snippet, suggestion, or answer given to the shopper. Never render them. Skip empty public fields. Do not expose source IDs or internal owner records. This content rule complements, but does not replace, runtime filtering.",
+    "runtime_visibility_allowlist": {
+      "products": [
+        "name",
+        "what_it_is",
+        "taste_and_colour",
+        "use",
+        "benefits_and_limits",
+        "audience",
+        "storage",
+        "resolved_catalogue_price_and_pack"
+      ],
+      "faqs": [
+        "question",
+        "answer"
+      ],
+      "facts": [
+        "text",
+        "external source name and URL"
+      ]
+    }
+  },
+  "version": "2.4"
+}

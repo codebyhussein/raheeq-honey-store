@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رحيق الدار | Raheeq</title>
+<meta name="description" content="عسل ومنتجات نحل، بتقديم أنيق وتجربة تثقوا فيها.">
+<meta name="theme-color" content="#1b2416">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="رحيق الدار | Raheeq">
+<meta property="og:description" content="عسل ومنتجات نحل، بتقديم أنيق وتجربة تثقوا فيها.">
+<!-- TODO: بعد النشر استبدل المسار ده برابط كامل (https://دومينك/assets/hero/og-image-1200x630.jpg) -->
+<meta property="og:image" content="assets/hero/og-image-1200x630.jpg">
+<link rel="icon" type="image/png" href="assets/logo/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon-180.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preload" as="image" href="assets/hero/hero-plate-clean.webp" imagesrcset="assets/hero/hero-plate-820.webp 820w, assets/hero/hero-plate-clean.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="styles.css?v=110">
+<link rel="stylesheet" href="assistant.css?v=40">
+</head>
+<body>
+<div id="rkIntro" aria-hidden="true"></div>
+<noscript><p class="noscript">الصفحة محتاجة JavaScript عشان تعرض المنتجات وتجهّز رسالة الطلب.</p></noscript>
+
+<div id="pageScroll">
+<header class="topbar" id="top">
+  <div class="topbar__progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <a class="topbar__brand" href="#hero" aria-label="رحيق الدار - الرئيسية">
+    <img src="assets/logo/raheeq-logo-200.png" alt="شعار رحيق الدار" width="44" height="44">
+    <span>رحيق الدار</span>
+  </a>
+  <nav class="nav" id="mainNav" aria-label="القائمة الرئيسية">
+    <a href="#hero" data-nav="hero">الرئيسية</a>
+    <a href="#products" data-nav="products">منتجاتنا</a>
+    <a href="#custom" data-nav="custom">طلب مخصص</a>
+    <a href="#about" data-nav="about">نبذة عنا</a>
+    <a href="#why" data-nav="why">ليه رحيق الدار</a>
+    <a class="nav__cta" href="#order" data-nav="order" id="topOrderBtn">اطلب الآن <span class="badge" id="topBadge" hidden>0</span></a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__in">
+      <div class="hero__visual">
+        <div class="hero__disc">
+          <div class="hero__stage" id="heroStage" aria-hidden="true"></div>
+        </div>
+        <div class="hs" id="heroSlides" aria-live="off"></div>
+      </div>
+      <div class="hero__copy">
+        <p class="hero__brand">رحيق • من الحكاية لأول ملعقة</p>
+        <h1 class="slogan"><span class="slogan__l1">من خيرات النحل،</span> <span class="slogan__l2">بطعم الطبيعة</span></h1>
+        <p class="hero__sub">عسل ومنتجات نحل، بتقديم أنيق وتجربة تثقوا فيها. للفطار، لتجربة جديدة، أو لهدية تفتكرها.</p>
+        <div class="hero__actions">
+          <a class="btn btn--olive" href="#products">اكتشف منتجات رحيق</a>
+          <a class="hero__link" href="#how">تفاصيل وطريقة الاختيار</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="products" aria-labelledby="productsTitle">
+    <div class="wrap">
+      <header class="shead">
+      <p class="eyebrow" data-reveal>المنتجات</p>
+      <h2 id="productsTitle" class="h2" data-reveal style="--d:60ms">منتجاتنا</h2>
+      <p class="lead" data-reveal style="--d:120ms">اختار اللي يعجبك وضيفه للطلب، وبعدين أكّد الطلب.</p>
+      <p class="note note--pill" data-reveal style="--d:180ms">الأسعار بالجنيه المصري، من غير التوصيل</p>
+      </header>
+      <p class="note note--pill" id="priceNotice" role="status" hidden>في سعر مش ظاهر دلوقتي — حدّث الصفحة، ولو فضل ناقص كلّمنا على واتساب.</p>
+      <div class="grid" id="productGrid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section" id="custom" aria-labelledby="customTitle">
+    <div class="wrap">
+      <div class="custom__grid">
+      <header class="custom__head">
+      <p class="eyebrow" data-reveal>على مزاجك</p>
+      <h2 id="customTitle" class="h2" data-reveal style="--d:60ms">طلب مخصص</h2>
+      <p class="lead" data-reveal style="--d:120ms">عايز وزن مختلف؟ اختار المنتج والوزن، وضيف كذا صنف في قايمة واحدة، وبعدين أكّد الطلب.</p>
+      </header>
+      <div class="panel custom" id="customPanel" data-reveal style="--d:180ms">
+        <div class="field"><label for="cProduct">المنتج</label><select id="cProduct"></select></div>
+        <div class="field"><label for="cSize">الوزن / الحجم</label><select id="cSize"></select></div>
+        <div class="field"><label>الكمية</label>
+          <div class="stepper" role="group" aria-label="الكمية">
+            <button type="button" id="cDec" aria-label="نقّص الكمية">−</button><output id="cQty" aria-live="polite">1</output><button type="button" id="cInc" aria-label="زوّد الكمية">+</button>
+          </div></div>
+        <button type="button" class="btn btn--olive btn--block" id="cAdd">أضف للقايمة</button>
+        <p class="small muted" id="cPriceNote">السعر بيتحسب من سعر الكيلو بتاع كل منتج، من غير التوصيل.</p>
+        <ul id="cList" class="cart custom__list" aria-live="polite" hidden></ul>
+        <a class="btn btn--gold btn--block" href="#order" id="cGo" hidden>كمّل لتأكيد الطلب</a>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="about__panel">
+        <div class="orbit" id="aboutOrbit" data-reveal style="--d:120ms">
+          <span class="orbit__path" aria-hidden="true"></span>
+          <span class="orbit__path" aria-hidden="true"></span>
+          <span class="orbit__path" aria-hidden="true"></span>
+          <div class="orbit__core">
+            <img src="assets/logo/raheeq-logo-640.webp" alt="شعار رحيق الدار" width="460" height="460" loading="lazy" decoding="async">
+          </div>
+          <ul class="orbit__items" aria-label="منتجات رحيق الدار">
+            <li><a class="orbit__chip" href="#products" data-ring="0">شمع عسل</a></li>
+            <li><a class="orbit__chip" href="#products" data-ring="0">غذاء ملكات</a></li>
+            <li><a class="orbit__chip" href="#products" data-ring="1">عسل سدر</a></li>
+            <li><a class="orbit__chip" href="#products" data-ring="1">حبوب لقاح</a></li>
+            <li><a class="orbit__chip" href="#products" data-ring="0">عسل برسيم</a></li>
+            <li><a class="orbit__chip" href="#products" data-ring="1">عسل موالح</a></li>
+            <li><a class="orbit__chip" href="#products" data-ring="0">عسل خلطة</a></li>
+            <li><a class="orbit__chip" href="#products" data-ring="1">عسل بالمكسرات</a></li>
+          </ul>
+        </div>
+        <div class="about__body" data-reveal style="--d:60ms">
+          <p class="eyebrow">نبذة عنا</p>
+          <h2 id="aboutTitle" class="h2 about__title">رحيق الدار</h2>
+          <p class="lead about__lead">من خيرات النحل، بطعم الطبيعة. عسل ومنتجات نحل، بتقديم أنيق وتجربة تثقوا فيها.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--olive whyx" id="why" aria-labelledby="whyTitle">
+    <div class="wrap">
+      <div class="whyx__grid">
+        <div class="whyx__copy">
+          <header class="shead">
+          <p class="eyebrow" data-reveal>رحيق الدار</p>
+          <h2 id="whyTitle" class="h2 h2--light" data-reveal style="--d:60ms">ليه رحيق الدار؟</h2>
+          </header>
+          <ol class="whyx__rows">
+            <li class="whyx__row" data-reveal="right">
+              <span class="whyx__num" aria-hidden="true">01</span>
+              <span class="whyx__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9z"/><path d="M12 8v6M9 11h6"/></svg></span>
+              <h3 class="whyx__t">عسل طبيعي 100% من غير أي إضافات</h3>
+            </li>
+            <li class="whyx__row" data-reveal="right" style="--d:110ms">
+              <span class="whyx__num" aria-hidden="true">02</span>
+              <span class="whyx__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3.2"/><circle cx="16" cy="9" r="3.2"/><circle cx="8" cy="16.4" r="3.2"/><circle cx="16" cy="16.4" r="3.2"/></svg></span>
+              <h3 class="whyx__t">تشكيلة متنوعة: سدر، برسيم، موالح، وخلطة</h3>
+            </li>
+            <li class="whyx__row" data-reveal="right" style="--d:220ms">
+              <span class="whyx__num" aria-hidden="true">03</span>
+              <span class="whyx__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7.5h20V12H2z"/><path d="M12 7.5V21"/><path d="M12 7.5S9.2 3.2 6.6 4.6 8.2 9 12 7.5z"/><path d="M12 7.5s2.8-4.3 5.4-2.9S15.8 9 12 7.5z"/></svg></span>
+              <h3 class="whyx__t">تغليف أنيق يليق بالهدية</h3>
+            </li>
+          </ol>
+        </div>
+        <figure class="whyx__shot" data-reveal="left">
+          <img src="assets/products/jar-2.webp" alt="عسل برسيم رحيق الدار" width="560" height="560" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how howx" id="how" aria-labelledby="howTitle">
+    <div class="wrap">
+      <header class="shead">
+      <p class="eyebrow" data-reveal>خطوات بسيطة</p>
+      <h2 id="howTitle" class="h2 h2--light" data-reveal style="--d:60ms">إزاي تطلب؟</h2>
+      </header>
+      <div class="howx__track">
+        <span class="howx__rail" aria-hidden="true"><span class="howx__fill"></span></span>
+        <ol class="howx__steps">
+          <li class="howx__step"><span class="howx__mark" aria-hidden="true">1</span><h3>اختار منتجاتك</h3></li>
+          <li class="howx__step"><span class="howx__mark" aria-hidden="true">2</span><h3>املأ بياناتك</h3></li>
+          <li class="howx__step"><span class="howx__mark" aria-hidden="true">3</span><h3>أكّد الطلب</h3></li>
+        </ol>
+      </div>
+      <p class="how__line">الأسعار من غير التوصيل، وهنأكد معاك مصاريف التوصيل</p>
+    </div>
+  </section>
+
+  <section class="section" id="reviews" aria-labelledby="reviewsTitle" hidden>
+    <div class="wrap wrap--narrow">
+      <header class="shead">
+      <p class="eyebrow">آراء العملاء</p>
+      <h2 id="reviewsTitle" class="h2">قالوا عننا</h2>
+      </header>
+      <div id="reviewList" class="reviews"></div>
+    </div>
+  </section>
+
+  <section class="section" id="order" aria-labelledby="orderTitle">
+    <div class="wrap">
+      <header class="shead">
+      <p class="eyebrow" data-reveal>الطلب</p>
+      <h2 id="orderTitle" class="h2" data-reveal style="--d:60ms">طلبك</h2>
+      </header>
+      <div class="order__grid">
+        <div class="panel" id="cartPanel" data-reveal style="--d:120ms">
+          <h3 class="h3">المنتجات اللي اخترتها</h3>
+          <p id="cartEmpty" class="muted">لسه ما اخترتش منتجات. ارجع لـ <a href="#products">المنتجات</a> وضيف اللي يعجبك.</p>
+          <ul id="cartList" class="cart" aria-live="polite"></ul>
+          <p id="cartTotal" class="cart__total" hidden></p>
+          <p id="cartNote" class="muted small" hidden>الأسعار من غير التوصيل، وهنأكد معاك مصاريف التوصيل.</p>
+        </div>
+
+        <form id="orderForm" class="panel" novalidate data-reveal style="--d:180ms">
+          <h3 class="h3">بياناتك</h3>
+          <div class="field">
+            <label for="fName">الاسم <span class="req">*</span></label>
+            <input id="fName" type="text" autocomplete="name" maxlength="80" required aria-describedby="eName">
+            <p class="err" id="eName" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="fPhone">رقم الموبايل <span class="req">*</span></label>
+            <div class="phone-row">
+              <button type="button" id="ccBtn" class="cc-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="كود الدولة">
+                <span id="ccFlag" class="cc-flag" aria-hidden="true">🇪🇬</span>
+                <span id="ccDial" class="cc-dial" dir="ltr">+20</span>
+                <span class="cc-caret" aria-hidden="true">▾</span>
+              </button>
+              <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="10xxxxxxxx" maxlength="20" required aria-describedby="ePhone fPhoneHint">
+            </div>
+            <div class="cc-panel" id="ccPanel" hidden>
+              <input id="ccSearch" type="search" class="cc-search" placeholder="دوّر على الدولة أو الكود" aria-label="دوّر على الدولة" autocomplete="off">
+              <ul id="ccList" class="cc-list" role="listbox" aria-label="الدول"></ul>
+            </div>
+            <p class="hint" id="fPhoneHint">مثال: +20 1012345678 — اكتب الرقم من غير الصفر الأول.</p>
+            <p class="err" id="ePhone" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="fAddress">العنوان / المحافظة</label>
+            <input id="fAddress" type="text" autocomplete="street-address" maxlength="200">
+          </div>
+          <div class="field">
+            <label for="fNotes">ملاحظات (اختياري)</label>
+            <textarea id="fNotes" rows="3" maxlength="400"></textarea>
+          </div>
+
+          <p class="err" id="sendError" role="alert" hidden></p>
+          <button class="btn btn--gold btn--block" type="submit" id="sendBtn">تأكيد الطلب</button>
+          <p class="small muted privacy" id="privacyNote">بالضغط على «تأكيد الطلب» بتوافق إننا نسجّل بيانات طلبك (الاسم، الموبايل، العنوان، الملاحظات) ونبعتها لصاحب المتجر بس، عشان نجهّز طلبك ونتواصل معاك على واتساب لتأكيد التوصيل والدفع.</p>
+          <button type="button" class="btn btn--danger btn--sm" id="clearBtn">مسح الطلب</button>
+        </form>
+      </div>
+
+      <div class="panel panel--done" id="afterSend" role="status" aria-live="polite" hidden>
+        <p class="done__msg" id="doneMsg"></p>
+        <pre class="done__sum" id="doneSummary"></pre>
+        <p class="small muted">هنتواصل معاك على واتساب لتأكيد الطلب والتوصيل.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer">
+  <div class="footer__in">
+    <div class="footer__col">
+      <p class="footer__t">روابط سريعة</p>
+      <ul class="footer__links">
+        <li><a href="policies.html#returns">سياسة الاستبدال والاسترجاع</a></li>
+        <li><a href="policies.html#terms">الشروط والأحكام</a></li>
+        <li><a href="policies.html#shipping">سياسة الشحن والتوصيل</a></li>
+        <li><a href="policies.html#privacy">سياسة الخصوصية</a></li>
+        <li><a href="policies.html#contact">معلومات التواصل</a></li>
+      </ul>
+    </div>
+    <div class="footer__col footer__col--news">
+      <p class="footer__t">اشترك ليصلك كل جديد</p>
+      <form class="footer__news" id="newsForm" novalidate>
+        <input id="newsEmail" type="email" inputmode="email" autocomplete="email" placeholder="ادخل بريدك الإلكتروني" aria-label="بريدك الإلكتروني">
+        <button class="footer__arrow" type="submit" aria-label="اشترك في النشرة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      </form>
+      <p class="footer__note" id="newsNote">هنبعتلك كل جديد على بريدك</p>
+    </div>
+  </div>
+  <div class="footer__bar">
+    <span class="footer__copy">رحيق الدار 2026</span>
+    <a class="footer__pill footer__pill--order" href="#order">اطلب الآن<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+    <a class="footer__pill footer__pill--wa" id="waFooter" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg><span>واتساب</span></a>
+    <a class="footer__fb" id="fbLink" aria-label="صفحتنا على فيسبوك" href="#" target="_blank" rel="noopener" hidden></a>
+  </div>
+</footer>
+</div><!-- /pageScroll -->
+
+<div class="cartbar" id="cartBar" aria-hidden="true">
+  <span id="cartBarText">طلبك: 0 منتج</span>
+  <div class="cartbar__acts">
+    <button type="button" class="btn btn--line btn--sm cartbar__del" id="cartBarClear">حذف الطلب</button>
+    <a class="btn btn--gold btn--sm" href="#order">كمّل الطلب</a>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="clearDialog" class="dialog">
+  <p>متأكد إنك عايز تحذف الطلب؟</p>
+  <div class="dialog__actions">
+    <button type="button" class="btn btn--danger" id="clearYes">نعم، احذف الطلب</button>
+    <button type="button" class="btn btn--line" id="clearNo">لأ، رجوع</button>
+  </div>
+</dialog>
+
+<script src="intro.js?v=11" defer></script>
+<script src="boot.js"></script>
+<script src="assistant-order.js?v=106" defer></script>
+<script src="phone-intl.js?v=1"></script>
+<script src="assistant.js?v=107" defer></script>
+</body>
+</html>
