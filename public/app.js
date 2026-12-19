@@ -344,9 +344,11 @@ let CC = PH ? PH.find("EG") : null;
 function ccHint() {
   if (!PH || !CC) return;
   const h = $("#fPhoneHint");
-  if (h) h.textContent = "مثال: +" + CC.dial + (CC.iso === "EG" ? " 1012345678" : " " + "x".repeat(CC.len)) + " — اكتب الرقم من غير الصفر الأول.";
+  // الرقم مع كود الدولة في عنصر LTR عشان ما يتقلبش في وسط الكلام العربي
+  const ex = CC.iso === "EG" ? "1" + "x".repeat(9) : "1" + "x".repeat(Math.max(0, CC.len - 1));
+  if (h) h.innerHTML = 'مثال: <bdi dir="ltr">+' + CC.dial + " " + ex + "</bdi> — اكتب الرقم من غير الصفر الأول";
   const i = $("#fPhone");
-  if (i) i.placeholder = CC.iso === "EG" ? "10xxxxxxxx" : "x".repeat(CC.len);
+  if (i) i.placeholder = CC.iso === "EG" ? "10xxxxxxxxx" : "x".repeat(CC.len);
 }
 function paintCC() {
   if (!PH || !CC) return;
@@ -428,7 +430,7 @@ $("#orderForm").addEventListener("submit", async e => {
   const phoneOk = typedPhone.charAt(0) === "+"
     ? (function () { const d = PH ? PH.digits(typedPhone) : typedPhone.replace(/[^0-9]/g, ""); return d.length >= 7 && d.length <= 15; })()
     : (PH ? PH.valid(CC, typedPhone) : validPhone(phone));
-  if (!phoneOk) { showErr("ePhone", "اكتب رقم موبايل صحيح لكود الدولة " + (CC ? CC.dial + "+" : "") + " (من غير الصفر الأول).", $("#fPhone")); ok = false; } else showErr("ePhone", "", $("#fPhone"));
+  if (!phoneOk) { showErr("ePhone", "اكتب رقم موبايل صحيح لكود الدولة \u2066+" + (CC ? CC.dial : "") + "\u2069 (من غير الصفر الأول).", $("#fPhone")); ok = false; } else showErr("ePhone", "", $("#fPhone"));
   if (!ok) { const first = $("#orderForm [aria-invalid=true]"); if (first) first.focus(); return; }
   // مفيش أسعار بتتبعت: السيرفر بيحسب السعر من عنده.
   const payload = { name, phone, address, notes, items: cart.map(i => i.custom ? { id: i.id, size: i.size, qty: i.qty, custom: true } : i.inquiry ? { id: i.id, qty: 1, inquiry: true } : { id: i.id, size: i.size, qty: i.qty }) };

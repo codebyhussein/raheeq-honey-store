@@ -3,7 +3,7 @@
 // لو السيرفر اتأخر أكتر من ثانيتين أو فشل، الموقع بيشتغل بالأسعار المكتوبة فيه.
 (function () {
   var done = false;
-  function go() { if (done) return; done = true; var pc = document.createElement("script"); pc.src = "phone-country.js?v=67"; pc.onload = function () { var s = document.createElement("script"); s.src = "app.js?v=67"; document.body.appendChild(s); }; document.body.appendChild(pc); }
+  function go() { if (done) return; done = true; var pc = document.createElement("script"); pc.src = "phone-country.js?v=67"; pc.onload = function () { var s = document.createElement("script"); s.src = "app.js?v=69"; document.body.appendChild(s); }; document.body.appendChild(pc); }
   var t = setTimeout(go, 2000);
   try {
     fetch("/api/prices", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
