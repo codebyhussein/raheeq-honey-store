@@ -149,7 +149,7 @@ function pageHome() {
   // من البداية: نفس الطلبات المحسوبة فوق، بس من غير حد زمني
   const at = totals(c), aExp = EXPENSES.reduce((a, e) => a + e.amount, 0), aNet = at.profit - aExp;
   const firstTs = ORDERS.length ? Math.min.apply(null, ORDERS.map(o => new Date(o.createdAt).getTime())) : null;
-  const firstDay = firstTs ? new Date(firstTs).toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" }) : null;
+  const firstDay = firstTs ? new Date(firstTs).toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric", numberingSystem: "latn" }) : null;
   const firstExp = EXPENSES.map(e => e.day).filter(Boolean).sort()[0] || null;
   const truncated = ORDERS.length >= ORDER_CAP;
   const allNotes = [
