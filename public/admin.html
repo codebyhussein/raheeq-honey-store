@@ -117,8 +117,19 @@
   }
   .cost-in { width:110px !important; min-height:38px !important; text-align:center; }
   .pos { color:#2f7a2a; } .neg { color:#b03a3a; }
+  /* نظرة الشهر: اختيار الشهر + المقارنة بالشهر اللي فات */
+  .mon { display:flex; align-items:center; gap:8px; }
+  .mon select { width:auto; min-width:160px; }
+  .lgl { display:inline-block; width:18px; height:0; border-top:2px dashed #b9b3a0; margin-inline-end:6px; vertical-align:middle; }
+  .cmp { margin-top:8px; font-size:13.5px; }
+  .at { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .at .kpi .v { font-size:24px; }
+  .bar.d4 { grid-template-columns:104px 1fr 86px 58px; }
+  .bar .d { font-size:12.5px; text-align:start; }
+  .bar b { white-space:nowrap; }
   .xp { display:grid; grid-template-columns:2fr 1fr 1.4fr auto; gap:8px; margin-top:10px; }
   @media (max-width:760px) { .xp { grid-template-columns:1fr 1fr; } .cost-in { width:100% !important; } }
+  @media (max-width:900px) { .at { grid-template-columns:1fr; gap:10px; } .bar.d4 { grid-template-columns:92px 1fr 78px 56px; } .kpis .kpi.hm { grid-column:1/-1; } }
 </style>
 </head>
 <body>

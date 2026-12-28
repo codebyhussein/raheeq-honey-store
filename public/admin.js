@@ -74,62 +74,143 @@ function totals(list) {
 }
 
 /* ---------- charts (SVG بدون مكتبات) ---------- */
-function barChart(vals, labels, color, fmt) {
-  const W = 640, H = 200, pl = 8, pb = 22, pt = 10, n = vals.length, max = Math.max(1, ...vals), bw = (W - pl * 2) / n;
+function barChart(vals, labels, color, fmt, opt) {
+  opt = opt || {};
+  const prev = opt.prev || [];
+  const W = 640, H = 200, pl = 8, pb = 22, pt = 10, n = vals.length, max = Math.max(1, ...vals, ...prev), bw = (W - pl * 2) / n;
   let g = "";
   for (let i = 0; i <= 3; i++) { const y = pt + (H - pb - pt) * (1 - i / 3); g += `<line x1="${pl}" x2="${W - pl}" y1="${y}" y2="${y}" stroke="#eee8d8"/>`; }
+  // خط متقطع = نفس الأيام من الشهر اللي فات، عشان الفرق يبان من غير ما تقرا أرقام
+  const line = prev.length ? `<polyline fill="none" stroke="#b9b3a0" stroke-width="1.6" stroke-dasharray="4 3" stroke-linejoin="round" points="${prev.map((v, i) => `${(pl + i * bw + bw / 2).toFixed(1)},${(H - pb - (H - pb - pt) * Math.min(v, max) / max).toFixed(1)}`).join(" ")}"/>` : "";
   const bars = vals.map((v, i) => { const h = (H - pb - pt) * v / max, x = pl + i * bw + bw * .18; return `<rect x="${x.toFixed(1)}" y="${(H - pb - h).toFixed(1)}" width="${(bw * .64).toFixed(1)}" height="${Math.max(h, v ? 2 : 0).toFixed(1)}" rx="3" fill="${color}"><title>${esc(labels[i])}: ${esc(fmt(v))}</title></rect>`; }).join("");
   const lab = labels.map((l, i) => ((n - 1 - i) % 4 === 0) ? `<text x="${(pl + i * bw + bw / 2).toFixed(1)}" y="${H - 6}" font-size="11" text-anchor="middle" fill="#8a8d80">${esc(l)}</text>` : "").join("");
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="رسم بياني">${g}${bars}${lab}<text x="${W - pl}" y="9" font-size="11" text-anchor="end" fill="#8a8d80">${esc(fmt(max))}</text></svg>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="رسم بياني">${g}${line}${bars}${lab}<text x="${W - pl}" y="9" font-size="11" text-anchor="end" fill="#8a8d80">${esc(fmt(max))}</text></svg>`;
 }
 function hbars(rows, fmt) {
   const max = Math.max(1, ...rows.map(r => r.v));
-  return rows.length ? rows.map(r => `<div class="bar"><span title="${esc(r.n)}">${esc(r.n)}</span><div class="t"><i style="width:${(100 * r.v / max).toFixed(0)}%"></i></div><b>${esc(fmt(r.v))}</b></div>`).join("") : `<div class="empty">لسه مفيش بيانات.</div>`;
+  return rows.length ? rows.map(r => `<div class="bar${r.d ? " d4" : ""}"><span title="${esc(r.n)}">${esc(r.n)}</span><div class="t"><i style="width:${(100 * r.v / max).toFixed(0)}%"></i></div><b>${esc(fmt(r.v))}</b>${r.d ? `<span class="d">${r.d}</span>` : ""}</div>`).join("") : `<div class="empty">لسه مفيش بيانات.</div>`;
 }
-function productAgg() {
+function productAgg(list) {
   const m = new Map();
-  counted().forEach(o => o.items.forEach(i => { if (i.inquiry) return; const r = m.get(i.id) || { id: i.id, name: i.name, qty: 0, rev: 0, orders: 0, custom: 0 }; r.qty += i.qty; r.rev += i.linePrice || 0; r.orders++; if (i.custom) r.custom++; m.set(i.id, r); }));
+  (list || counted()).forEach(o => o.items.forEach(i => { if (i.inquiry) return; const r = m.get(i.id) || { id: i.id, name: i.name, qty: 0, rev: 0, orders: 0, custom: 0 }; r.qty += i.qty; r.rev += i.linePrice || 0; r.orders++; if (i.custom) r.custom++; m.set(i.id, r); }));
   return [...m.values()];
+}
+
+/* ---------- الشهور (نظرة الشهر ومقارنته بالشهر اللي فات) ---------- */
+const ORDER_CAP = 500; // لازم يطابق الحد في api/admin.js
+const MONTHS = 4;      // كام شهر تختار منهم في القايمة
+const curYM = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); };
+const ymAdd = (ym, delta) => { const p = ym.split("-").map(Number); const d = new Date(p[0], p[1] - 1 + delta, 1); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); };
+const ymDays = ym => { const p = ym.split("-").map(Number); const n = new Date(p[0], p[1], 0).getDate(); return Array.from({ length: n }, (_, i) => dkey(new Date(p[0], p[1] - 1, i + 1))); };
+const ymName = ym => { const p = ym.split("-").map(Number); return new Date(p[0], p[1] - 1, 1).toLocaleDateString("ar-EG", { month: "long" }); };
+const ymLabel = ym => ymName(ym) + "\u00a0" + ym.split("-")[0];
+let hMonth = curYM();
+const cmpTxt = (cur, prev, fmt, plbl) => {
+  const diff = cur - prev, pct = prev > 0 ? Math.round(100 * diff / prev) : null;
+  const cls = diff > 0 ? "pos" : diff < 0 ? "neg" : "mut", arw = diff > 0 ? "▲" : diff < 0 ? "▼" : "•";
+  return `<span class="${cls}">${arw} ${fmt(Math.abs(diff))}${pct == null ? "" : " (" + Math.abs(pct) + "%)"}</span> <span class="mut">عن ${plbl}</span>`;
+};
+// أرقام شهر كامل: الطلبات والإيراد والزيارات والمصاريف والربح + تفصيل يوم بيوم
+function monthAgg(ym) {
+  const days = ymDays(ym), set = new Set(days);
+  const list = counted().filter(o => set.has(dkey(o.createdAt))), t = totals(list);
+  const expenses = EXPENSES.filter(e => set.has(e.day)).reduce((a, e) => a + e.amount, 0);
+  const byDay = Object.fromEntries(days.map(d => [d, { o: 0, r: 0, v: 0 }]));
+  list.forEach(o => { const k = dkey(o.createdAt); if (byDay[k]) { byDay[k].o++; byDay[k].r += orderRev(o); } });
+  let visits = 0, adds = 0, wa = 0;
+  STATS.forEach(s => { const k = String(s.day).slice(0, 10); if (!set.has(k)) return; if (s.name === "visit") { visits += s.n; if (byDay[k]) byDay[k].v += s.n; } else if (s.name === "add_to_order") adds += s.n; else if (s.name === "wa_footer") wa += s.n; });
+  return { ym, days, list, orders: list.length, revenue: t.rev, profit: t.profit, known: t.known, unknown: t.unknown, expenses, net: t.profit - expenses, visits, adds, wa, byDay };
 }
 
 /* ---------- pages ---------- */
 function pageHome() {
-  const days = lastDays(30), c = counted(), rs = real();
-  const byDay = Object.fromEntries(days.map(d => [d, { o: 0, r: 0, v: 0 }]));
-  c.forEach(o => { const k = dkey(o.createdAt); if (byDay[k]) { byDay[k].o++; byDay[k].r += orderRev(o); } });
-  STATS.filter(s => s.name === "visit").forEach(s => { const k = String(s.day).slice(0, 10); if (byDay[k]) byDay[k].v += s.n; });
-  const sumO = n => days.slice(-n).reduce((a, k) => a + byDay[k].o, 0), sumR = n => days.slice(-n).reduce((a, k) => a + byDay[k].r, 0), sumV = n => days.slice(-n).reduce((a, k) => a + byDay[k].v, 0);
-  const x30 = EXPENSES.filter(e => days.indexOf(e.day) >= 0).reduce((a, e) => a + e.amount, 0), t30 = totals(c.filter(o => days.indexOf(dkey(o.createdAt)) >= 0)), o30 = sumO(30), r30 = sumR(30), v30 = sumV(30), nNew = rs.filter(o => o.status === "new").length;
-  const conv = v30 ? (100 * o30 / v30).toFixed(1) + "%" : "-";
-  const adds = STATS.filter(s => s.name === "add_to_order").reduce((a, s) => a + s.n, 0), wa = STATS.filter(s => s.name === "wa_footer").reduce((a, s) => a + s.n, 0);
+  const c = counted(), rs = real();
+  const months = Array.from({ length: MONTHS }, (_, i) => ymAdd(curYM(), -i));
+  if (months.indexOf(hMonth) < 0) hMonth = months[0];
+  const ym = hMonth, pm = ymAdd(ym, -1), lbl = ymLabel(ym);
+  // في نص المقارنة بنكتب اسم الشهر بس (السنة بتظهر لو الشهر اللي فات من سنة تانية)
+  const plbl = pm.slice(0, 4) === ym.slice(0, 4) ? ymName(pm) : ymLabel(pm);
+  const M = monthAgg(ym), P = monthAgg(pm);
+  const tk = dkey(new Date()), wk = new Set(lastDays(7));
+  const today = c.filter(o => dkey(o.createdAt) === tk);
+  const oToday = today.length, rToday = today.reduce((a, o) => a + orderRev(o), 0);
+  const o7 = c.filter(o => wk.has(dkey(o.createdAt))).length;
+  const nNew = rs.filter(o => o.status === "new").length;
+  const moneyF = v => money(v) + " ج.م", cntF = v => v + " طلب";
+  const conv = M.visits ? (100 * M.orders / M.visits).toFixed(1) + "%" : "-";
+  const pconv = P.visits ? (100 * P.orders / P.visits).toFixed(1) + "%" : "-";
   const kpi = (l, v, s, cls) => `<div class="card kpi ${cls || ""}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
-  const lbl = days.map(k => k.slice(8) + "/" + k.slice(5, 7));
-  const series = { orders: [days.map(k => byDay[k].o), "#46583B", v => v + " طلب"], revenue: [days.map(k => byDay[k].r), "#C89532", v => money(v) + " ج.م"], visits: [days.map(k => byDay[k].v), "#3a74c0", v => v + " زيارة"] }[chartMode];
+  const vs = (ok, html) => ok ? html : '<span class="mut">مفيش بيانات للشهر اللي فات</span>';
+  // الربح: نفس حساب الصفحة القديم (ربح الطلبات − المصاريف المسجّلة في نفس الشهر)
+  const profitV = (M.known || M.expenses) ? `<span class="${M.net < 0 ? "neg" : "pos"}">${money(M.net)}</span> <small>ج.م</small>` : "-";
+  const profitS = M.known
+    ? `${vs(P.known > 0, cmpTxt(M.net, P.net, moneyF, plbl))}<br>ربح الطلبات ${money(M.profit)} − مصاريف ${money(M.expenses)}${M.unknown ? ` • ${M.unknown} ناقصه تكلفة` : ""}`
+    : (COSTS.length ? "فيه تكلفة ناقصة" : '<a href="#/products">ضيف التكلفة من صفحة المنتجات</a>');
+  // من البداية: نفس الطلبات المحسوبة فوق، بس من غير حد زمني
+  const at = totals(c), aExp = EXPENSES.reduce((a, e) => a + e.amount, 0), aNet = at.profit - aExp;
+  const firstTs = ORDERS.length ? Math.min.apply(null, ORDERS.map(o => new Date(o.createdAt).getTime())) : null;
+  const firstDay = firstTs ? new Date(firstTs).toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" }) : null;
+  const firstExp = EXPENSES.map(e => e.day).filter(Boolean).sort()[0] || null;
+  const truncated = ORDERS.length >= ORDER_CAP;
+  const allNotes = [
+    !EXPENSES.length ? '<span class="warn">مفيش مصاريف مسجّلة على النظام، فالرقم ده ربح الطلبات قبل المصاريف.</span>' : "",
+    at.unknown ? `<span class="mut">${at.unknown} طلب ناقصه تكلفة ومش داخل في الربح.</span>` : "",
+    truncated ? `<span class="mut">الأرقام من آخر ${ORDER_CAP} طلب بس.</span>` : ""
+  ].filter(Boolean).join(" ");
+  const allProfitV = at.known ? `<span class="${aNet < 0 ? "neg" : "pos"}">${money(aNet)}</span> <small>ج.م</small>` : (COSTS.length ? "-" : '<a href="#/products" style="font-size:16px">ضيف التكلفة الأول</a>');
+  const allProfitS = at.known ? `ربح الطلبات ${money(at.profit)} − مصاريف ${money(aExp)}` : "محتاج تكلفة المنتجات";
+  // رسم الشهر: أعمدة الشهر المختار + خط متقطع لنفس الأيام من الشهر اللي فات
+  const key = { orders: "o", revenue: "r", visits: "v" }[chartMode];
+  const curVals = M.days.map(k => M.byDay[k][key]);
+  const prevVals = P.days.map(k => P.byDay[k][key]).slice(0, curVals.length);
+  while (prevVals.length < curVals.length) prevVals.push(0);
+  const series = { orders: ["#46583B", cntF], revenue: ["#C89532", moneyF], visits: ["#3a74c0", v => v + " زيارة"] }[chartMode];
+  const curTotal = chartMode === "orders" ? M.orders : chartMode === "revenue" ? M.revenue : M.visits;
+  const prevTotal = chartMode === "orders" ? P.orders : chartMode === "revenue" ? P.revenue : P.visits;
   const sc = ORDERS.length ? Object.keys(ST).map(k => [k, rs.filter(o => o.status === k).length]) : [];
-  const tot = Math.max(1, rs.length), top = productAgg().sort((a, b) => b.rev - a.rev).slice(0, 5);
+  const tot = Math.max(1, rs.length);
+  const prevProd = new Map(productAgg(P.list).map(p => [p.id, p.rev]));
+  const top = productAgg(M.list).sort((a, b) => b.rev - a.rev).slice(0, 5).map(p => {
+    const pv = prevProd.get(p.id) || 0, diff = p.rev - pv, pct = pv ? Math.round(100 * diff / pv) : null;
+    const cls = diff > 0 ? "pos" : diff < 0 ? "neg" : "mut";
+    return { n: p.name, v: p.rev, d: `<span class="${cls}">${diff > 0 ? "▲" : diff < 0 ? "▼" : "•"} ${pct == null ? "جديد" : Math.abs(pct) + "%"}</span>` };
+  });
   const latest = pool().slice(0, 6);
-  return `<h2 class="page">نظرة عامة</h2>
+  return `<div class="head"><h2>نظرة عامة</h2>
+    <div class="mon"><label for="hmon" class="mut">الشهر</label>
+    <select id="hmon">${months.map((k, i) => `<option value="${k}" ${k === ym ? "selected" : ""}>${ymLabel(k)}${i === 0 ? " (الشهر الحالي)" : ""}</option>`).join("")}</select></div></div>
   <div class="grid kpis">
     ${kpi("طلبات جديدة", nNew, "محتاجة تأكيد", nNew ? "hot" : "")}
-    ${kpi("طلبات النهارده", sumO(1), `آخر 7 أيام: ${sumO(7)} • آخر 30 يوم: ${o30}`)}
-    ${kpi("الإيرادات (30 يوم)", money(r30) + " <small>ج.م</small>", `النهارده: ${money(sumR(1))} • 7 أيام: ${money(sumR(7))}`)}
-    ${kpi("صافي الربح بعد المصاريف (30 يوم)", t30.known || x30 ? `<span class="${t30.profit - x30 < 0 ? "neg" : "pos"}">${money(t30.profit - x30)}</span> <small>ج.م</small>` : "-", t30.known ? `ربح الطلبات ${money(t30.profit)} − مصاريف ${money(x30)}${t30.unknown ? ` • ${t30.unknown} ناقصه تكلفة` : ""}` : (COSTS.length ? "فيه تكلفة ناقصة" : '<a href="#/products">ضيف التكلفة من صفحة المنتجات</a>'))}
-    ${kpi("نسبة التحويل", conv, `${o30} طلب من ${v30} زيارة`)}
+    ${kpi("طلبات الشهر", M.orders, `${vs(P.orders > 0, cmpTxt(M.orders, P.orders, cntF, plbl))}<br>النهارده: ${oToday} • آخر 7 أيام: ${o7}`)}
+    ${kpi(`الإيرادات (${lbl})`, money(M.revenue) + " <small>ج.م</small>", `${vs(P.orders > 0, cmpTxt(M.revenue, P.revenue, moneyF, plbl))}<br>النهارده: ${money(rToday)} ج.م`)}
+    ${kpi(`صافي الربح بعد المصاريف (${lbl})`, profitV, profitS)}
+    ${kpi("نسبة التحويل", conv, `${M.orders} طلب من ${M.visits} زيارة<br><span class="mut">${plbl}: ${pconv}</span>`, "hm")}
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="head" style="margin-bottom:10px"><h3 style="margin:0">من البداية</h3><span class="mut">${firstDay ? "أول طلب مسجّل: " + firstDay : "لسه مفيش طلبات"}</span></div>
+    <div class="at">
+      <div class="kpi"><div class="l">إجمالي المبيعات</div><div class="v">${money(at.rev)} <small>ج.م</small></div><div class="s">${c.length} طلب (من غير الملغي والتجارب)</div></div>
+      <div class="kpi"><div class="l">إجمالي الربح بعد المصاريف</div><div class="v">${allProfitV}</div><div class="s">${allProfitS}</div></div>
+      <div class="kpi"><div class="l">إجمالي المصاريف المسجّلة</div><div class="v">${money(aExp)} <small>ج.م</small></div><div class="s">${EXPENSES.length} بند${firstExp ? " • من " + firstExp : ""}</div></div>
+    </div>
+    ${allNotes ? `<div class="mut" style="margin-top:10px">${allNotes}</div>` : ""}
   </div>
   <div class="grid two">
-    <div class="card"><div class="head" style="margin-bottom:8px"><h3 style="margin:0">آخر 30 يوم</h3><div class="seg" id="seg">${[["orders", "الطلبات"], ["revenue", "الإيرادات"], ["visits", "الزيارات"]].map(([k, t]) => `<button data-m="${k}" aria-pressed="${chartMode === k}">${t}</button>`).join("")}</div></div>
-      ${barChart(series[0], lbl, series[1], series[2])}</div>
+    <div class="card"><div class="head" style="margin-bottom:8px"><h3 style="margin:0">${lbl}</h3><div class="seg" id="seg">${[["orders", "الطلبات"], ["revenue", "الإيرادات"], ["visits", "الزيارات"]].map(([k, t]) => `<button data-m="${k}" aria-pressed="${chartMode === k}">${t}</button>`).join("")}</div></div>
+      ${barChart(curVals, M.days.map(k => String(+k.slice(8))), series[0], series[1], { prev: prevVals })}
+      <div class="legend" style="margin-top:4px"><span><i class="dot" style="background:${series[0]}"></i>${lbl}</span><span><i class="lgl"></i>${ymLabel(pm)}</span></div>
+      <div class="cmp">${vs(prevTotal > 0, cmpTxt(curTotal, prevTotal, series[1], plbl))}</div></div>
     <div class="card"><h3>حالة الطلبات</h3>
       <div class="stack">${sc.map(([k, n]) => `<i style="width:${100 * n / tot}%;background:${SCOL[k]}"></i>`).join("")}</div>
       <div class="legend">${sc.map(([k, n]) => `<span><i class="dot" style="background:${SCOL[k]}"></i>${ST[k]}: <b>${n}</b></span>`).join("") || '<span class="mut">لسه مفيش طلبات.</span>'}</div>
-      <div class="sec"><div class="mut">قمع الزيارات (30 يوم)</div>
-        <div class="bar"><span>زيارات</span><div class="t"><i style="width:100%;background:#3a74c0"></i></div><b>${v30}</b></div>
-        <div class="bar"><span>إضافة للطلب</span><div class="t"><i style="width:${v30 ? Math.min(100, 100 * adds / v30) : 0}%"></i></div><b>${adds}</b></div>
-        <div class="bar"><span>طلبات</span><div class="t"><i style="width:${v30 ? Math.min(100, 100 * o30 / v30) : 0}%;background:#46583B"></i></div><b>${o30}</b></div>
-        <div class="mut">استفسارات واتساب: ${wa} • الأرقام خاصة بيك بس</div></div></div>
+      <div class="sec"><div class="mut">قمع الزيارات — ${lbl}</div>
+        <div class="bar"><span>زيارات</span><div class="t"><i style="width:100%;background:#3a74c0"></i></div><b>${M.visits}</b></div>
+        <div class="bar"><span>إضافة للطلب</span><div class="t"><i style="width:${M.visits ? Math.min(100, 100 * M.adds / M.visits) : 0}%"></i></div><b>${M.adds}</b></div>
+        <div class="bar"><span>طلبات</span><div class="t"><i style="width:${M.visits ? Math.min(100, 100 * M.orders / M.visits) : 0}%;background:#46583B"></i></div><b>${M.orders}</b></div>
+        <div class="mut">استفسارات واتساب: ${M.wa} • الأرقام خاصة بيك بس</div></div></div>
   </div>
   <div class="grid even">
-    <div class="card"><h3>الأكتر مبيعًا (بالإيراد)</h3>${hbars(top.map(p => ({ n: p.name, v: p.rev })), v => money(v) + " ج.م")}</div>
+    <div class="card"><div class="head" style="margin-bottom:6px"><h3 style="margin:0">الأكتر مبيعًا (${lbl})</h3><span class="mut">مقارنة بـ${plbl}</span></div>${hbars(top, v => money(v) + " ج.م")}</div>
     <div class="card"><div class="head" style="margin-bottom:6px"><h3 style="margin:0">آخر الطلبات</h3><a href="#/orders" class="mut">عرض الكل</a></div>
       ${latest.length ? `<table><tbody>${latest.map(o => `<tr data-open="${o.id}"><td class="n">#${o.orderNo}</td><td>${esc(o.customer.name)}</td><td>${o.total != null ? money(o.total) + " ج.م" : "-"}</td><td><span class="tag ${o.status}">${ST[o.status]}</span></td></tr>`).join("")}</tbody></table>` : `<div class="empty">لسه مفيش طلبات.</div>`}</div>
   </div>`;
@@ -206,7 +287,7 @@ function pageSettings() {
   return `<h2 class="page">الإعدادات</h2><div class="card">
   <div class="set"><div><b>إظهار طلبات التجربة</b><div class="mut">الطلبات اللي اسمها أو ملاحظاتها فيها "تجربة" أو "للحذف" بتتخفي وبتتشال من الأرقام.</div></div><input type="checkbox" id="pt" ${prefs.showTest ? "checked" : ""} style="width:22px;height:22px"></div>
   <div class="set"><div><b>تحديث تلقائي</b><div class="mut">بيجيب الطلبات الجديدة لوحده.</div></div><div class="w"><select id="pr">${[[30, "كل 30 ثانية"], [60, "كل دقيقة"], [300, "كل 5 دقايق"], [0, "إيقاف"]].map(([k, t]) => `<option value="${k}" ${prefs.refresh === k ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
-  <div class="set"><div><b>البيانات المحمّلة</b><div class="mut">آخر ${ORDERS.length} طلب (الحد الأقصى 200) • الإحصائيات آخر 30 يوم.</div></div><button class="ghost" id="rl">تحديث دلوقتي</button></div>
+  <div class="set"><div><b>البيانات المحمّلة</b><div class="mut">آخر ${ORDERS.length} طلب (الحد الأقصى ${ORDER_CAP}) • إحصائيات الزيارات آخر ${MONTHS} شهور.</div></div><button class="ghost" id="rl">تحديث دلوقتي</button></div>
   <div class="set"><div><b>الأمان</b><div class="mut">كلمة السر في ذاكرة الصفحة بس ومش بتتخزن. تغييرها من إعدادات Cloudflare (ADMIN_PASSWORD).</div></div></div></div>`;
 }
 
@@ -314,7 +395,8 @@ $("#view").addEventListener("change", e => {
   const id = e.target.id;
   if (e.target.dataset && e.target.dataset.price) { const v = e.target.value; return api("POST", { action: "setPrice", productId: e.target.dataset.price, size: e.target.dataset.size, price: v === "" ? null : +v }).then(({ j }) => { if (j.ok) { PRICES = j.prices; show(); toast("اتحفظ السعر وظهر على الموقع"); } else toast("اكتب رقم صحيح (عدد صحيح أكبر من صفر)"); }); }
   if (e.target.dataset && e.target.dataset.cost) { const v = e.target.value; return api("POST", { action: "setCost", productId: e.target.dataset.cost, size: e.target.dataset.size, cost: v === "" ? null : +v }).then(({ j }) => { if (j.ok) { COSTS = j.costs; show(); toast("اتحفظت التكلفة"); } else toast("رقم غير صحيح"); }); }
-  if (id === "range") { F.range = e.target.value; show(); } else if (id === "sort") { F.sort = e.target.value; show(); }
+  if (id === "hmon") { hMonth = e.target.value; show(); }
+  else if (id === "range") { F.range = e.target.value; show(); } else if (id === "sort") { F.sort = e.target.value; show(); }
   else if (id === "pt") { prefs.showTest = e.target.checked; savePrefs(); show(); }
   else if (id === "pr") { prefs.refresh = +e.target.value; savePrefs(); schedule(); toast("اتحفظ"); }
 });

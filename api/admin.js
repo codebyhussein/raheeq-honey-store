@@ -35,7 +35,7 @@ module.exports = async function handler(req, res, overrides) {
   try {
     if (req.method === "GET") {
       await rt.service.retryPending(5);
-      return res.status(200).json({ ok: true, orders: await rt.store.listOrders(200), stats: await rt.store.eventStats(30), costs: await rt.store.listCosts(), expenses: await rt.store.listExpenses(), catalog: CATALOG, prices: await rt.store.listPrices(), grams: GRAMS });
+      return res.status(200).json({ ok: true, orders: await rt.store.listOrders(500), stats: await rt.store.eventStats(130), costs: await rt.store.listCosts(), expenses: await rt.store.listExpenses(), catalog: CATALOG, prices: await rt.store.listPrices(), grams: GRAMS });
     }
     if (req.method === "POST") {
       let b = req.body; if (typeof b === "string") b = JSON.parse(b);
