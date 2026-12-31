@@ -112,8 +112,8 @@ function resolvePrice(p) {
 }
 
 function renderProducts() {
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  $("#productGrid").innerHTML = PRODUCTS.map((p, i) => {
+  const grid = $("#productGrid");
+  grid.innerHTML = PRODUCTS.map(p => {
     const media = p.image
       ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" width="400" height="400" loading="lazy" decoding="async">`
       : `<div class="card__ph"><img src="assets/logo/raheeq-logo-200.png" alt="" width="200" height="200" loading="lazy"></div>`;
@@ -125,14 +125,8 @@ function renderProducts() {
       : hasSizes
       ? `<div class="card__prow"><select aria-label="اختار الحجم لـ ${esc(p.name)}" data-size>${p.sizes.map(s => `<option value="${esc(s.label)}">${esc(s.label)} - ${hasPrice(s) ? esc(s.price) + " ج.م" : "السعر عند الطلب"}</option>`).join("")}</select></div>`
       : `<div class="card__prow"><span class="card__price card__price--ask">السعر عند الطلب</span>${unit}</div>`;
-    /* دخول عشوائي لكل كارت: اتجاه ومسافة وميل وتأخير مختلفين، وبعدين يترتبوا في مكانهم */
-    const side = Math.random() < .5 ? -1 : 1; // كل كارت بييجي من ناحية عشوائية يمين أو شمال
-    /* على الموبايل الحركة أقصر بكتير عشان الكارت ما يخرجش برة الشاشة وهو داخل */
-    const narrow = window.matchMedia && window.matchMedia("(max-width:600px)").matches;
-    const amp = narrow ? .1 : 1;
-    const anim = "--fx:" + (side * rnd(150, 240) * amp).toFixed(0) + "px;--fy:" + (narrow ? rnd(10, 18) : rnd(-26, 26)).toFixed(0) + "px;--fr:" + (narrow ? 0 : (side * rnd(3, 7))).toFixed(1) + "deg;--fd:" + (i * (narrow ? 70 : 110) + rnd(0, 60)).toFixed(0) + "ms;--fs:" + (narrow ? 1 : rnd(.9, .96)).toFixed(2);
-    return `<article class="card" data-id="${esc(p.id)}" style="${anim}">
-      <div class="card__media">${media}${p.image && p.image.includes("tile-soon") ? '<span class="card__tag">الصورة قريبًا</span>' : ""}</div>
+    return `<article class="card" data-id="${esc(p.id)}">
+      <div class="card__media${p.image ? "" : " is-loaded"}">${media}${p.image && p.image.includes("tile-soon") ? '<span class="card__tag">الصورة قريبًا</span>' : ""}</div>
       <div class="card__body">
         <h3 class="card__name">${esc(p.name)}</h3>
         ${priceRow}
@@ -147,6 +141,11 @@ function renderProducts() {
       </div>
     </article>`;
   }).join("");
+  /* الصورة بتظهر بنعومة لما تحمّل، ولحد ما تحمّل فيه لمعة خفيفة مكانها */
+  $$(".card__media > img", grid).forEach(img => {
+    const done = () => img.parentNode.classList.add("is-loaded");
+    if (img.complete) done(); else { img.addEventListener("load", done, { once: true }); img.addEventListener("error", done, { once: true }); }
+  });
   enterCards();
   // إشعار واحد واضح لو منتج مالوش سعر في أي مصدر — بدل «السعر عند الطلب» في كل كارت
   const pn = document.getElementById("priceNotice");
@@ -156,38 +155,27 @@ function renderProducts() {
   }
 }
 
-/* كل كارت يدخل الشاشة مرة واحدة، بفاصل بسيط بين الكروت */
+/* الكروت بتدخل مرة واحدة بس، واحد ورا التاني بترتيبهم في الشبكة (فاصل أقصر على الموبايل) */
+let cardIO = null;
 function enterCards() {
   const grid = $("#productGrid"); if (!grid) return;
   const cards = $$(".card", grid);
-  cards.forEach(c => c.classList.remove("is-in"));
-  if (reduceMotion || !("IntersectionObserver" in window)) { cards.forEach(c => c.classList.add("is-in")); return; }
-  /* الدخول بيتعاد كل مرة السكشن يخرج ويرجع، طالع أو نازل */
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        /* التأخير على حسب القرب من الحرف اللي الكارت داخل منه: نازل يبقى من فوق، طالع يبقى من تحت */
-        const r = e.target.getBoundingClientRect();
-        const fromBottom = r.top > innerHeight * .5;
-        let k = 0;
-        cards.forEach(c => { if (c === e.target) return; const t = c.getBoundingClientRect().top;
-          if (fromBottom ? t > r.top : t < r.top) k++; });
-        e.target.style.setProperty("--fd", Math.round(k * (window.matchMedia("(max-width:600px)").matches ? 70 : 110) + Math.random() * 50) + "ms");
-        e.target.classList.add("is-in");
-      } else {
-        e.target.classList.remove("is-in");
-      }
-    });
-  }, { threshold: .15, rootMargin: "0px 0px -10% 0px" });
-  cards.forEach(c => io.observe(c));
+  if (cardIO) { cardIO.disconnect(); cardIO = null; }
+  if (reduceMotion || !("IntersectionObserver" in window)) { cards.forEach(c => c.classList.add("is-seen")); return; }
+  const step = window.matchMedia("(max-width:899px)").matches ? 45 : 70;
+  cardIO = new IntersectionObserver(entries => {
+    const batch = entries.filter(e => e.isIntersecting).map(e => e.target).sort((a, b) => cards.indexOf(a) - cards.indexOf(b));
+    batch.forEach((c, k) => { c.style.setProperty("--sd", (k * step) + "ms"); c.classList.add("is-seen"); cardIO.unobserve(c); });
+  }, { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+  cards.forEach(c => cardIO.observe(c));
 }
 $("#productGrid").addEventListener("click", e => {
   const btn = e.target.closest("button[data-act]"); if (!btn) return;
   const card = btn.closest(".card"); const id = card.dataset.id;
   const out = $("[data-qty]", card); let q = out ? (parseInt(out.textContent, 10) || 1) : 1;
   const act = btn.dataset.act;
-  if (act === "inc") { out.textContent = Math.min(99, q + 1); bump(out); }
-  else if (act === "dec") { out.textContent = Math.max(1, q - 1); bump(out); }
+  if (act === "inc") { if (q < 99) { out.textContent = q + 1; roll(out, 1); } }
+  else if (act === "dec") { if (q > 1) { out.textContent = q - 1; roll(out, -1); } }
   else if (act === "add") {
     const sel = $("[data-size]", card), prod = byId(id);
     const only = prod && prod.sizes.length === 1 ? prod.sizes[0].label : null;   // كارت بحجم واحد: الحجم هو الوحيد المتاح
@@ -199,6 +187,9 @@ $("#productGrid").addEventListener("click", e => {
 /* ---------------- Motion helpers ---------------- */
 const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function bump(el) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+/* الرقم بيتزحلق لفوق لما يزيد ولتحت لما يقل */
+function roll(el, dir) { if (reduceMotion || !el) return; el.classList.remove("roll-up", "roll-down"); void el.offsetWidth; el.classList.add(dir > 0 ? "roll-up" : "roll-down"); }
+function pop(el) { if (reduceMotion || !el) return; el.classList.remove("is-pop"); void el.offsetWidth; el.classList.add("is-pop"); }
 function flyToCart(btn) {
   if (reduceMotion || !btn.animate) return;
   const card = btn.closest(".card"), img = card && card.querySelector(".card__media img");
@@ -216,12 +207,17 @@ function flyToCart(btn) {
   ], { duration: 720, easing: "cubic-bezier(.4,.1,.3,1)" }).onfinish = () => { dot.remove(); const b = $("#cartBar"); if (b) { b.classList.remove("bounce"); void b.offsetWidth; b.classList.add("bounce"); } };
 }
 function flashAdded(btn) {
-  flyToCart(btn);
-  const old = btn.textContent; btn.classList.add("is-added"); btn.textContent = "اتضافت للطلب";
-  setTimeout(() => { btn.classList.remove("is-added"); btn.textContent = old; }, 1200);
+  flyToCart(btn); pop(btn);
+  const card = btn.closest(".card");
+  if (card) { card.classList.remove("is-added"); void card.offsetWidth; card.classList.add("is-added"); setTimeout(() => card.classList.remove("is-added"), 900); }
+  if (btn._t) clearTimeout(btn._t); else btn._label = btn.textContent;   // ضغطتين ورا بعض ما يثبّتوش النص المؤقت
+  btn.classList.add("is-added");
+  btn.innerHTML = '<svg class="btn__tick" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>اتضافت للطلب</span>';
+  btn._t = setTimeout(() => { btn.classList.remove("is-added"); btn.textContent = btn._label; btn._t = 0; }, 1400);
 }
 
 /* ---------------- Cart UI ---------------- */
+let seenKeys = new Set(), cartRoll = null, lastSum = null;
 let renderCart = function () {
   const list = $("#cartList"), empty = $("#cartEmpty");
   const count = cart.reduce((n, i) => n + i.qty, 0);
@@ -229,14 +225,15 @@ let renderCart = function () {
   list.innerHTML = cart.map((i, idx) => {
     const p = byId(i.id);
     const tag = i.custom ? "طلب مخصص: " + i.size + (customPrice(i.id, i.size) == null ? " (السعر بيتأكد معاك)" : " - " + customPrice(i.id, i.size) * i.qty + " ج.م") : i.inquiry ? "استفسار عن الأحجام والسعر" : (i.size || "");
-    return `<li data-idx="${idx}">
+    return `<li data-idx="${idx}"${seenKeys.has(itemKey(i)) ? "" : ' class="is-new"'}>
       <img class="cart__img" src="${esc(p.image || "assets/logo/raheeq-logo-200.png")}" alt="" width="56" height="56">
       <span class="cart__name">${esc(p.name)}${tag ? `<span class="cart__tag">${esc(tag)}</span>` : ""}</span>
       <button type="button" class="cart__rm" data-act="rm" aria-label="احذف ${esc(p.name)} من الطلب">حذف</button>
       <div class="cart__ctl"><div class="stepper" role="group" aria-label="كمية ${esc(p.name)}">
-        <button type="button" data-act="dec" aria-label="نقّص الكمية">−</button><output>${i.qty}</output><button type="button" data-act="inc" aria-label="زوّد الكمية">+</button>
+        <button type="button" data-act="dec" aria-label="نقّص الكمية">−</button><output${cartRoll && cartRoll.key === itemKey(i) ? ` class="roll-${cartRoll.dir > 0 ? "up" : "down"}"` : ""}>${i.qty}</output><button type="button" data-act="inc" aria-label="زوّد الكمية">+</button>
       </div></div></li>`;
   }).join("");
+  seenKeys = new Set(cart.map(itemKey)); cartRoll = null;
   // الإجمالي بيظهر بس لو كل المنتجات ليها سعر من البيانات
   const priced = cart.filter(i => !i.inquiry && hasPrice(sizeOf(i)));
   const totalEl = $("#cartTotal");
@@ -246,7 +243,9 @@ let renderCart = function () {
     totalEl.textContent = priced.length === cart.length
       ? "إجمالي المنتجات: " + sum + " ج.م (من غير التوصيل)"
       : "إجمالي المنتجات المسعّرة: " + sum + " ج.م (من غير التوصيل ومن غير منتجات الاستفسار)";
-  }
+    if (lastSum !== null && lastSum !== sum && !reduceMotion) bump(totalEl);
+    lastSum = sum;
+  } else lastSum = null;
   $("#cartNote").hidden = cart.length === 0;
   const badge = $("#topBadge"); const prev = badge.textContent; badge.hidden = count === 0; badge.textContent = count; if (prev !== String(count) && !reduceMotion) { badge.classList.remove("pop"); void badge.offsetWidth; badge.classList.add("pop"); }
   const barText = $("#cartBarText");
@@ -257,8 +256,8 @@ let renderCart = function () {
 $("#cartList").addEventListener("click", e => {
   const btn = e.target.closest("button[data-act]"); if (!btn) return;
   const idx = +btn.closest("li").dataset.idx; const it = cart[idx]; if (!it) return;
-  if (btn.dataset.act === "inc") it.qty = Math.min(99, it.qty + 1);
-  else if (btn.dataset.act === "dec") it.qty = Math.max(1, it.qty - 1);
+  if (btn.dataset.act === "inc") { if (it.qty < 99) { it.qty++; cartRoll = { key: itemKey(it), dir: 1 }; } }
+  else if (btn.dataset.act === "dec") { if (it.qty > 1) { it.qty--; cartRoll = { key: itemKey(it), dir: -1 }; } }
   else if (btn.dataset.act === "rm") {
     const li = btn.closest("li");
     if (!reduceMotion) { li.classList.add("out"); setTimeout(() => { cart.splice(idx, 1); saveCart(); renderCart(); }, 280); return; }
@@ -521,6 +520,7 @@ renderProducts(); renderCart();
     i = (n + items.length) % items.length;
     for (let k = 0; k < imgs.length; k++) imgs[k].classList.toggle("is-on", k === i);
     const p = items[i]; slide.dataset.id = p.id; nameEl.textContent = p.name; lineEl.textContent = lineOf(p);
+    slide.classList.remove("is-swap"); void slide.offsetWidth; slide.classList.add("is-swap");
     /* شريحة السدر: البطاقة جوه الصورة، باقي الشرائح زي ما هي */
     const vis = document.querySelector(".hero__visual");
     if (vis) vis.classList.add("has-inside-pill");
@@ -754,9 +754,9 @@ renderProducts(); renderCart();
   pSel.innerHTML = PRODUCTS.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
   const fillSizes = () => { sSel.innerHTML = customSizesFor(pSel.value).map(z => `<option value="${esc(z)}">${esc(z)}</option>`).join(""); };
   fillSizes(); pSel.addEventListener("change", fillSizes);
-  let q = 1; const setQ = n => { q = Math.max(1, Math.min(99, n)); qOut.textContent = q; };
+  let q = 1; const setQ = n => { const v = Math.max(1, Math.min(99, n)); if (v !== q) roll(qOut, v > q ? 1 : -1); q = v; qOut.textContent = q; };
   $("#cInc").addEventListener("click", () => setQ(q + 1)); $("#cDec").addEventListener("click", () => setQ(q - 1));
-  $("#cAdd").addEventListener("click", () => { addToCart(pSel.value, q, sSel.value, customPrice(pSel.value, sSel.value) == null, true); setQ(1); });
+  $("#cAdd").addEventListener("click", () => { addToCart(pSel.value, q, sSel.value, customPrice(pSel.value, sSel.value) == null, true); setQ(1); pop($("#cAdd")); });
   function draw() {
     const mine = cart.map((i, idx) => ({ i, idx })).filter(x => x.i.custom);
     list.hidden = go.hidden = mine.length === 0;
@@ -771,10 +771,9 @@ renderProducts(); renderCart();
   const els = $$("[data-reveal]");
   if (reduceMotion || !("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); }
   else {
-    /* يتفك ويتعاد في الاتجاهين: نازل وطالع */
+    /* كل عنصر بيظهر مرة واحدة: إعادة الحركة مع كل سكرول بتتعب العين */
     const io = new IntersectionObserver(es => es.forEach(en => {
-      if (en.isIntersecting) en.target.classList.add("in");
-      else en.target.classList.remove("in");
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
     }), { threshold: 0.1, rootMargin: "0px 0px -4% 0px" });
     els.forEach(e => io.observe(e));
   }
@@ -787,8 +786,8 @@ renderProducts(); renderCart();
 (function () {
   const btn = document.getElementById("menuBtn"), nav = document.getElementById("mainNav"), bar = document.getElementById("top");
   if (!btn || !nav) return;
-  const close = () => { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); };
-  btn.addEventListener("click", () => { const o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", o ? "true" : "false"); });
+  const close = () => { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); document.body.classList.remove("menu-open"); };
+  btn.addEventListener("click", () => { const o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", o ? "true" : "false"); document.body.classList.toggle("menu-open", o); });
   nav.addEventListener("click", e => { if (e.target.closest("a")) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
   document.addEventListener("click", e => { if (!bar.contains(e.target)) close(); });
@@ -954,3 +953,6 @@ renderProducts(); renderCart();
   } else { inWhy = inHow = true; }
   kick();
 })();
+
+/* الصفحة جاهزة: شريط التحميل يكمّل ويختفي */
+if (typeof window.__rkLoad === "function") window.__rkLoad(1);

@@ -17,9 +17,11 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="preload" as="image" href="assets/hero/hero-plate-clean.webp" imagesrcset="assets/hero/hero-plate-820.webp 820w, assets/hero/hero-plate-clean.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="styles.css?v=110">
+<link rel="stylesheet" href="skin.css?v=1">
 <link rel="stylesheet" href="assistant.css?v=40">
 </head>
 <body>
+<div class="loadbar" id="loadBar" aria-hidden="true"><span></span></div>
 <div id="rkIntro" aria-hidden="true"></div>
 <noscript><p class="noscript">الصفحة محتاجة JavaScript عشان تعرض المنتجات وتجهّز رسالة الطلب.</p></noscript>
 
@@ -40,6 +42,7 @@
   </nav>
   <button class="menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
 </header>
+<div class="nav-scrim" aria-hidden="true"></div>
 
 <main>
   <section class="hero" id="hero">
@@ -256,7 +259,7 @@
 
 <footer class="footer" id="footer">
   <div class="footer__in">
-    <div class="footer__col">
+    <div class="footer__col" data-reveal>
       <p class="footer__t">روابط سريعة</p>
       <ul class="footer__links">
         <li><a href="policies.html#returns">سياسة الاستبدال والاسترجاع</a></li>
@@ -266,7 +269,7 @@
         <li><a href="policies.html#contact">معلومات التواصل</a></li>
       </ul>
     </div>
-    <div class="footer__col footer__col--news">
+    <div class="footer__col footer__col--news" data-reveal style="--d:90ms">
       <p class="footer__t">اشترك ليصلك كل جديد</p>
       <form class="footer__news" id="newsForm" novalidate>
         <input id="newsEmail" type="email" inputmode="email" autocomplete="email" placeholder="ادخل بريدك الإلكتروني" aria-label="بريدك الإلكتروني">

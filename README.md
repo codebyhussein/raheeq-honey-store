@@ -102,6 +102,7 @@ The dashboard loads the last 500 orders and 130 days of visit counters from `GET
 │   ├── admin.html        Dashboard shell
 │   ├── admin.js          Dashboard client
 │   ├── styles.css        Storefront styles
+│   ├── skin.css          v7 skin on top of styles.css: layout, cards, forms, motion
 │   ├── intro.js          The once-per-session intro
 │   ├── assets/           Brand marks, product cut-outs, hero art, OG image
 │   └── fonts/            Self-hosted Cairo and Amiri woff2 files
