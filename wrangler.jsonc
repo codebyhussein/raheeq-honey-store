@@ -7,5 +7,14 @@
     "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*", "/admin", "/admin/*"]
+  },
+  "env": {
+    // Stage: a separate worker with its own URL. Orders are priced but never stored or notified,
+    // and prices are read from the live "store" worker. Do not give it production secrets.
+    "stage": {
+      "name": "store-stage",
+      "vars": { "ORDER_STAGING": "1" },
+      "services": [{ "binding": "PRICES_API", "service": "store" }]
+    }
   }
 }
