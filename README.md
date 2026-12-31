@@ -185,6 +185,14 @@ npm run deploy:stage               # publishes "store-stage", never "store"
 
 It runs with `ORDER_STAGING=1`: an order is validated and priced, but not stored and not sent to Telegram. Prices come from the live `store` worker through the `PRICES_API` service binding, so both workers must be in the same Cloudflare account. Without secrets, `/admin` and the newsletter answer `503`, and so does the assistant until you run `npx wrangler secret put ASSISTANT_API_KEY --env stage`. Never point stage at the production `DATABASE_URL` or Telegram chat: the dashboard and the newsletter do not check `ORDER_STAGING`.
 
+### Release flow
+
+1. Push work to `stage`. GitHub Actions runs the tests and deploys `store-stage`.
+2. Try it on the stage URL.
+3. Merge `stage` into `main` with a merge commit. The tests run again and `store` (production) is deployed.
+
+The workflow is `.github/workflows/deploy.yml`. It needs two repository secrets, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; without them it only runs the tests.
+
 ---
 
 ## Notes on this repository
