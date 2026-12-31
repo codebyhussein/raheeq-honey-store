@@ -102,6 +102,7 @@ The dashboard loads the last 500 orders and 130 days of visit counters from `GET
 │   ├── admin.html        Dashboard shell
 │   ├── admin.js          Dashboard client
 │   ├── styles.css        Storefront styles
+│   ├── skin.css          v7 skin on top of styles.css: layout, cards, forms, motion
 │   ├── intro.js          The once-per-session intro
 │   ├── assets/           Brand marks, product cut-outs, hero art, OG image
 │   └── fonts/            Self-hosted Cairo and Amiri woff2 files
@@ -173,6 +174,25 @@ npx wrangler deploy                # publishes the "store" worker from wrangler.
 ```
 
 The Worker name, the assets directory and the `run_worker_first` routes live in `wrangler.jsonc`. A deploy to the same account and name keeps the existing secrets and the live URL.
+
+### Stage
+
+`env.stage` in `wrangler.jsonc` is a separate worker, `store-stage`, with its own URL:
+
+```bash
+npm run dev:stage                  # local, on http://localhost:8787
+npm run deploy:stage               # publishes "store-stage", never "store"
+```
+
+It runs with `ORDER_STAGING=1`: an order is validated and priced, but not stored and not sent to Telegram. Prices come from the live `store` worker through the `PRICES_API` service binding, so both workers must be in the same Cloudflare account. Without secrets, `/admin` and the newsletter answer `503`, and so does the assistant until you run `npx wrangler secret put ASSISTANT_API_KEY --env stage`. Never point stage at the production `DATABASE_URL` or Telegram chat: the dashboard and the newsletter do not check `ORDER_STAGING`.
+
+### Release flow
+
+1. Push work to `stage`. GitHub Actions runs the tests and deploys `store-stage`.
+2. Try it on the stage URL.
+3. Merge `stage` into `main` with a merge commit. The tests run again and `store` (production) is deployed.
+
+The workflow is `.github/workflows/deploy.yml`. It needs two repository secrets, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; without them it only runs the tests.
 
 ---
 

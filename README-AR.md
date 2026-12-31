@@ -16,7 +16,7 @@ npx wrangler deploy           # بيرفع العامل المسمّى "store" (
 الأسرار (مش في الكود، بتتحط مرة واحدة وبتفضل بعد كل نشر):
 `npx wrangler secret put DATABASE_URL` (Neon Postgres) / `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` / `ADMIN_PASSWORD` (12 حرف على الأقل).
 الدومين والرابط بيتحكم فيهم حساب Cloudflare، مش الكود. النشر ما بيغيّرهم.
-للتجربة من غير ما تلمس الموقع الشغال: `npx wrangler deploy --name store-preview` (عامل منفصل برابط منفصل، من غير أسرار فالطلبات هترجع 503).
+للتجربة من غير ما تلمس الموقع الشغال: `npm run deploy:stage` (عامل منفصل اسمه `store-stage` برابط منفصل). الطلبات عليه بتتحسب بس مش بتتسجل ومش بتبعت تليجرام، والأسعار من المتجر الحي. ممنوع تحط عليه `DATABASE_URL` أو تليجرام بتوع الموقع الشغال. للتشغيل على جهازك: `npm run dev:stage`.
 
 ## فين أغيّر إيه
 - **الأسعار والمنتجات**: لازم تتغير في مكانين بنفس القيم: `lib/catalog.js` (السيرفر، هو المرجع) و `PRODUCTS` في `public/app.js`. اختبار `test/catalog.test.js` بيفشل لو اختلفوا.
