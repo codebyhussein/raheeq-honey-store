@@ -183,7 +183,7 @@ html.rk-intro-active .hero.is-ready .hero__sub,html.rk-intro-active .hero.is-rea
 @media (min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}}
 
 .grid .card{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;min-width:0;
-  background:var(--surface);border-radius:20px;box-shadow:0 0 0 1px var(--hair),0 1px 2px rgba(60,40,15,.05);opacity:0}
+  background:var(--surface);border-radius:20px;box-shadow:0 0 0 1px var(--hair),0 14px 28px -22px rgba(60,40,15,.45);opacity:0}
 .grid .card.is-seen{opacity:1;animation:cardRise .85s var(--e-out) var(--sd,0ms) backwards}
 @keyframes cardRise{from{opacity:0;transform:translate3d(0,var(--rise),0) scale(.98)}to{opacity:1;transform:none}}
 /* hover shadow lives on a layer so only its opacity animates */
@@ -205,7 +205,8 @@ html.rk-intro-active .hero.is-ready .hero__sub,html.rk-intro-active .hero.is-rea
 .grid .card__name{all:unset;display:block;font:700 1.1875rem/1.35 var(--font-display);color:var(--olive-deep);overflow-wrap:anywhere;text-align:start}
 .grid .card__prow{all:unset;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
 .grid .card__price{all:unset;font:700 1.375rem/1 var(--font-body);color:var(--amber-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.grid .card__price small{font:600 .8125rem/1 var(--font-body);color:var(--ink-2);margin-inline-start:2px}
+.grid .card__price{word-spacing:-.12em}
+.grid .card__price small{font:600 .875rem/1 var(--font-body);color:var(--amber-ink);margin:0}
 .grid .card__price--ask{font-size:1rem;color:var(--clay)}
 .grid .card__unit{all:unset;flex:none;padding:6px 11px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);font:600 .8125rem/1 var(--font-body);white-space:nowrap}
 .grid .card select{min-height:44px;border-radius:12px;font-size:16px}
@@ -238,7 +239,7 @@ html.rk-intro-active .hero.is-ready .hero__sub,html.rk-intro-active .hero.is-rea
   .grid .card__row .stepper{align-self:stretch;justify-content:space-between}
   .grid .card__row .stepper button{width:44px}
 }
-/* pointer devices: lift, shadow, and the quick-add bar slides up over the photo */
+/* pointer devices: lift, shadow, and the price leans forward */
 @media (hover:hover) and (pointer:fine){
   .grid .card.is-seen{transition:transform .45s var(--e-out)}
   .grid .card.is-seen:hover,.grid .card.is-seen:focus-within{transform:translate3d(0,-6px,0)}
@@ -246,11 +247,18 @@ html.rk-intro-active .hero.is-ready .hero__sub,html.rk-intro-active .hero.is-rea
   .grid .card .card__price{transform-origin:100% 50%;transition:transform .45s var(--e-out)}
   .grid .card:hover .card__price{transform:scale(1.06)}
 }
-@media (hover:hover) and (pointer:fine) and (min-width:900px){
-  .grid .card__row{position:absolute;inset-inline:10px;bottom:calc(100% + 10px);padding:6px;border-radius:16px;background:rgba(255,255,255,.96);
-    box-shadow:0 16px 30px -16px rgba(30,18,4,.7);opacity:0;transform:translate3d(0,12px,0);pointer-events:none;
-    transition:opacity .28s ease,transform .42s var(--e-out)}
-  .grid .card:hover .card__row,.grid .card:focus-within .card__row{opacity:1;transform:none;pointer-events:auto}
+/* from 560px up: name + weight, then price + quantity, then one full-width button */
+@media (min-width:560px){
+  .grid .card__body{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto;
+    grid-template-areas:"name unit" "price step" "btn btn";gap:14px 10px;padding:16px 16px 18px}
+  .grid .card__prow,.grid .card__row{display:contents}
+  .grid .card__name{grid-area:name;align-self:start}
+  .grid .card__unit{grid-area:unit;justify-self:end;align-self:start;margin-top:3px}
+  .grid .card__price{grid-area:price;align-self:center}
+  .grid .card__prow select{grid-column:1/-1}
+  .grid .card__row .stepper{grid-area:step;justify-self:end}
+  .grid .card__row .stepper button{width:36px;height:40px}
+  .grid .card__row .btn,.grid .card__ask{grid-area:btn;min-height:46px;font-size:1rem}
 }
 
 /* ---------- panels + form fields ---------- */
