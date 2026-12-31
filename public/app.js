@@ -156,11 +156,12 @@ function renderProducts() {
 }
 
 /* الكروت بتدخل مرة واحدة بس، واحد ورا التاني بترتيبهم في الشبكة (فاصل أقصر على الموبايل) */
-let cardIO = null;
+let cardIO = null, focusIO = null;
 function enterCards() {
   const grid = $("#productGrid"); if (!grid) return;
   const cards = $$(".card", grid);
   if (cardIO) { cardIO.disconnect(); cardIO = null; }
+  if (focusIO) { focusIO.disconnect(); focusIO = null; }
   if (reduceMotion || !("IntersectionObserver" in window)) { cards.forEach(c => c.classList.add("is-seen")); return; }
   const step = window.matchMedia("(max-width:899px)").matches ? 45 : 70;
   cardIO = new IntersectionObserver(entries => {
@@ -168,6 +169,11 @@ function enterCards() {
     batch.forEach((c, k) => { c.style.setProperty("--sd", (k * step) + "ms"); c.classList.add("is-seen"); cardIO.unobserve(c); });
   }, { threshold: .12, rootMargin: "0px 0px -6% 0px" });
   cards.forEach(c => cardIO.observe(c));
+  /* شاشات اللمس مفيهاش هوفر: الصف اللي في نص الشاشة هو اللي بيترفع */
+  if (window.matchMedia("(hover:none)").matches) {
+    focusIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("is-focus", e.isIntersecting)), { rootMargin: "-38% 0px -38% 0px" });
+    cards.forEach(c => focusIO.observe(c));
+  }
 }
 $("#productGrid").addEventListener("click", e => {
   const btn = e.target.closest("button[data-act]"); if (!btn) return;
@@ -208,6 +214,7 @@ function flyToCart(btn) {
 }
 function flashAdded(btn) {
   flyToCart(btn); pop(btn);
+  if (!reduceMotion && navigator.vibrate) { try { navigator.vibrate(10); } catch (e) { /* ignore */ } }   // نبضة خفيفة على الموبايل
   const card = btn.closest(".card");
   if (card) { card.classList.remove("is-added"); void card.offsetWidth; card.classList.add("is-added"); setTimeout(() => card.classList.remove("is-added"), 900); }
   if (btn._t) clearTimeout(btn._t); else btn._label = btn.textContent;   // ضغطتين ورا بعض ما يثبّتوش النص المؤقت
@@ -251,6 +258,7 @@ let renderCart = function () {
   const barText = $("#cartBarText");
   barText.textContent = count === 1 ? "طلبك: 1" : `طلبك: ${count}`;
   barText.setAttribute("aria-label", `طلبك: ${count} منتج`);
+  if (prev !== String(count) && !reduceMotion) bump(barText);
   updateCartBar();
 };
 $("#cartList").addEventListener("click", e => {

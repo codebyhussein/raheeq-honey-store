@@ -12,7 +12,7 @@
   // لو السكريبت الأساسي ما اشتغلش لأي سبب: الهيرو يظهر والشريط يختفي بدل ما الصفحة تفضل فاضية
   setTimeout(function () { var h = document.getElementById("hero"); if (h) h.classList.add("is-ready"); window.__rkLoad(1); }, 6000);
   var done = false;
-  function go() { if (done) return; done = true; window.__rkLoad(0.7); var pc = document.createElement("script"); pc.src = "phone-country.js?v=67"; pc.onload = function () { var s = document.createElement("script"); s.src = "app.js?v=70"; document.body.appendChild(s); }; document.body.appendChild(pc); }
+  function go() { if (done) return; done = true; window.__rkLoad(0.7); var pc = document.createElement("script"); pc.src = "phone-country.js?v=67"; pc.onload = function () { var s = document.createElement("script"); s.src = "app.js?v=71"; document.body.appendChild(s); }; document.body.appendChild(pc); }
   var t = setTimeout(go, 2000);
   try {
     fetch("/api/prices", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
